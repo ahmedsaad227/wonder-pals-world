@@ -1,0 +1,18 @@
+{
+  "name": "عالم موشا · MOSHA WORLD",
+  "short_name": "عالم موشا",
+  "description": "A joyful educational playground for ages 3-8: letters, numbers, colors, animals, routines, feelings, logic and art.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f4571",
+  "theme_color": "#1f4571",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
