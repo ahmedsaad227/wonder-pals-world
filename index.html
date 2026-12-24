@@ -677,6 +677,43 @@ html[dir="rtl"] .switch.on i{transform:translateX(-22px);}
 .nav-btn.on{color:#fff;background:rgba(255,255,255,.13);}
 html[data-handed="left"] .bottombar{flex-direction:row-reverse;}
 
+
+/* ---------- level map ---------- */
+.lv-path{position:relative;display:flex;flex-direction:column;gap:13px;padding:8px 2px 12px;}
+.lv-path::before{
+  content:"";position:absolute;inset-block:14px;inset-inline-start:36px;width:4px;border-radius:4px;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.34) 0 9px,transparent 9px 18px);
+}
+.lv-node{
+  position:relative;display:flex;align-items:center;gap:10px;
+  padding:7px 12px 7px 7px;border-radius:22px;max-width:262px;
+  align-self:flex-start;min-width:196px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  color:var(--ink-on-dark);transition:transform .14s ease;
+}
+.lv-node:active{transform:scale(.97);}
+.lv-node.open{
+  background:linear-gradient(140deg,rgba(255,224,138,.24),rgba(255,255,255,.06));
+  border-color:rgba(255,224,138,.75);
+  box-shadow:0 0 0 2px rgba(255,224,138,.18), 0 10px 24px rgba(9,24,48,.3);
+}
+.lv-node.done{background:rgba(55,201,139,.16);border-color:rgba(55,201,139,.55);}
+.lv-node.locked{opacity:.55;}
+.lv-ring{
+  width:58px;height:58px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-size:22px;font-weight:900;
+  background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.28);color:#fff;
+}
+.lv-node.open .lv-ring{background:linear-gradient(160deg,#ffe08a,#ffab3d);color:#2a1a00;border-color:#fff;animation:pulse 2.4s ease-in-out infinite;}
+.lv-node.done .lv-ring{background:linear-gradient(160deg,#7ef0bb,#37c98b);color:#04281a;border-color:#eafff6;}
+.lv-meta{display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0;}
+.lv-name{font-size:12.5px;font-weight:800;white-space:nowrap;}
+.lv-stars{display:flex;gap:3px;font-size:14px;line-height:1;color:rgba(255,255,255,.28);}
+.lv-star.on{color:#ffd24a;text-shadow:0 2px 6px rgba(0,0,0,.35);}
+.big-stars{display:flex;justify-content:center;gap:8px;font-size:46px;line-height:1;color:#dfe7f2;}
+.big-star.on{color:#ffd24a;animation:popIn2 .5s cubic-bezier(.2,.9,.25,1) both;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+
 /* animations */
 @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1);}96%{transform:scaleY(.1);}}
@@ -767,6 +804,7 @@ en:{
   questDone:"Done!",
   langTitle:"Choose language", langSub:"Everything changes instantly, including sounds.",
   sound:"Sound", voice:"Voice", soundOn:"Sound on", soundOff:"Sound off", voiceOn:"Voice on", voiceOff:"Voice off",
+  pickLevel:"Choose a level", levelHint:"Finish a level to unlock the next one. You can replay any level any time.", levelDone:"Level complete!", levelMap:"Map", nextLevel:"Next level", levelLocked:"Finish the level before this one first",
   rounds:"rounds", round:"Round", level:"Level",
   tapToHear:"Tap a letter to hear it", trace:"Trace it", traceHint:"Trace the letter with your finger",
   traceDone:"Beautiful tracing!", clearTrace:"Clear", tryAgain:"Try again", greatJob:"Great job!",
@@ -822,77 +860,78 @@ en:{
   savedArtTitle:"My art", deleteArt:"Delete", artDeleted:"Art deleted"
 },
 ar:{
-  appName:"عالم الأصدقاء العجيب", tagline:"العب. تعلّم. اكتشف.",
-  heroHi:"أهلاً يا صديقي!", heroSub:"اختر عالمًا ولنلعب معًا.",
-  hubTitle:"اختر عالمك", hubAll:"٨ عوالم",
-  mod_letters:"الحروف والأصوات", mod_letters_d:"حروف، أصوات، تتبع",
-  mod_numbers:"الأرقام والحساب", mod_numbers_d:"عدّ، قارن، اجمع",
-  mod_colors:"الألوان والأشكال", mod_colors_d:"صنّف، امزج، اكتشف",
-  mod_animals:"الحيوانات وبيوتها", mod_animals_d:"أصوات، مواطن، معلومات",
-  mod_routines:"روتيني اليومي", mod_routines_d:"غسل، تنظيف، نوم",
-  mod_emotions:"المشاعر والأصدقاء", mod_emotions_d:"طابق الشعور، تنفّس",
-  mod_logic:"الذاكرة والذكاء", mod_logic_d:"أزواج، أنماط، ظلال",
-  mod_art:"ورشة التلوين", mod_art_d:"لوّن، الصق، احفظ",
-  stars:"نجوم", album:"ألبوم الملصقات", trophies:"الكؤوس", parent:"الوالدان",
-  home:"الرئيسية", back:"رجوع", next:"التالي", again:"العب مرة أخرى", close:"إغلاق",
-  save:"حفظ", done:"تم", ok:"حسنًا", yes:"نعم", no:"لا", cancel:"إلغاء",
-  quests:"مهام اليوم", q1:"أكمل جولة في أي عالم", q2:"اجمع ٥ نجوم", q3:"لوّن رسمة",
-  questDone:"تم!",
-  langTitle:"اختر اللغة", langSub:"كل شيء يتغير فورًا، حتى الأصوات.",
-  sound:"الصوت", voice:"الصوت الكلامي", soundOn:"الصوت مفتوح", soundOff:"الصوت مغلق", voiceOn:"الكلام مفتوح", voiceOff:"الكلام مغلق",
+  appName:"عالم الأصدقاء", tagline:"العب واتعلّم واكتشف",
+  heroHi:"إزيك يا صاحبي!", heroSub:"اختار عالم ويلا نلعب مع بعض.",
+  hubTitle:"اختار عالمك", hubAll:"٨ عوالم",
+  mod_letters:"الحروف والأصوات", mod_letters_d:"حروف وأصوات ونتتبّعها",
+  mod_numbers:"الأرقام والحساب", mod_numbers_d:"عدّ وقارن واجمع",
+  mod_colors:"الألوان والأشكال", mod_colors_d:"صنّف وامزج واكتشف",
+  mod_animals:"الحيوانات وبيوتها", mod_animals_d:"أصوات وبيوت ومعلومات",
+  mod_routines:"روتيني اليومي", mod_routines_d:"اغسل وامسح ونظّم ونام",
+  mod_emotions:"المشاعر والأصحاب", mod_emotions_d:"طابق الشعور واتنفّس",
+  mod_logic:"الذاكرة والذكاء", mod_logic_d:"كروت وأنماط وظلال",
+  mod_art:"ورشة التلوين", mod_art_d:"لوّن والزق واحفظ",
+  stars:"نجوم", album:"ألبوم الاستيكرات", trophies:"الكؤوس", parent:"بابا وماما",
+  home:"الرئيسية", back:"ارجع", next:"اللي بعده", again:"العب تاني", close:"اقفل",
+  save:"احفظ", done:"خلص", ok:"تمام", yes:"أيوه", no:"لأ", cancel:"بلاش",
+  quests:"مهام النهارده", q1:"خلّص جولة في أي عالم", q2:"اجمع ٥ نجوم", q3:"لوّن رسمة",
+  questDone:"خلص!",
+  langTitle:"اختار اللغة", langSub:"كل حاجة بتتغير على طول، حتى الأصوات.",
+  sound:"الصوت", voice:"الكلام", soundOn:"الصوت مفتوح", soundOff:"الصوت مقفول", voiceOn:"الكلام مفتوح", voiceOff:"الكلام مقفول",
+  pickLevel:"اختار مرحلة", levelHint:"خلّص المرحلة تفتح اللي بعدها، وتقدر تعيد أي مرحلة في أي وقت.", levelDone:"المرحلة خلصت!", levelMap:"الخريطة", nextLevel:"المرحلة اللي بعدها", levelLocked:"لازم تخلّص المرحلة اللي قبلها الأول",
   rounds:"جولات", round:"جولة", level:"مستوى",
-  tapToHear:"اضغط على حرف لتسمعه", trace:"تتبّع الحرف", traceHint:"تتبّع الحرف بإصبعك",
-  traceDone:"تتبّع جميل!", clearTrace:"مسح", tryAgain:"حاول مرة أخرى", greatJob:"أحسنت!",
-  keepGoing:"واصل!", wellDone:"عمل رائع!", almost:"قريب جدًا! جرّب مرة أخرى", correct:"صح!",
-  oops:"ليس هذا", pickLetter:"اختر حرفًا", alphabet:"الحروف",
-  countWithMe:"اضغط على كل واحد وعدّ معي", howMany:"كم عددهم؟", tapEach:"اضغط لتعدّ",
-  whichHasMore:"أي جهة فيها أكثر؟", whichHasFewer:"أي جهة فيها أقل؟",
-  mathAdd:"اجمعهم", mathSub:"اطرح", pickAnswer:"اختر الجواب",
-  sortByShape:"اسحب كل شكل إلى بيته", dragToBin:"اسحبني", mixTitle:"معمل الألوان",
-  mixPick:"اختر لونين وشاهد النتيجة", mixResult:"صنعتَ", shapeWorld:"أشكال حولنا",
-  findThe:"ابحث عن", thatIs:"هذا",
-  tapAnimal:"اضغط على حيوان لتسمع صوته", whereLives:"أين أعيش؟", funFact:"معلومة ممتعة",
-  matchHabitat:"صِل الحيوان ببيته", whichHabitat:"أي بيت؟",
-  habitat_forest:"الغابة", habitat_ocean:"المحيط", habitat_desert:"الصحراء", habitat_farm:"المزرعة",
-  putInOrder:"رتّب الخطوات بالترتيب", orderHint:"اضغط الخطوات من الأولى إلى الأخيرة",
-  orderDone:"ترتيب مثالي!", orderWrong:"هذه الخطوة متأخرة",
-  routine_teeth:"تنظيف الأسنان", routine_hands:"غسل اليدين", routine_morning:"الاستعداد للصباح",
-  routine_tidy:"ترتيب الألعاب", routine_bed:"الاستعداد للنوم",
-  matchFeeling:"كيف يكون الشعور؟", whichFeeling:"أي وجه يناسب؟",
-  breathe:"تنفّس مع الفقاعة", breatheIn:"شهيق", breatheOut:"زفير",
-  breathing:"تنفّس هادئ", calmBody:"لنهدّئ جسمنا معًا",
+  tapToHear:"دوس على أي حرف تسمعه", trace:"امشي على الحرف", traceHint:"امشي بإصبعك على الحرف",
+  traceDone:"خطك حلو أوي!", clearTrace:"امسح", tryAgain:"جرّب تاني", greatJob:"برافو عليك!",
+  keepGoing:"يلا كمّل!", wellDone:"عمل حلو أوي!", almost:"قربت أوي! جرّب تاني", correct:"صح!",
+  oops:"مش ده", pickLetter:"اختار حرف", alphabet:"الحروف",
+  countWithMe:"دوس على كل واحد وعدّ معايا", howMany:"بقوا كام؟", tapEach:"دوس عشان تعدّ",
+  whichHasMore:"أنهي ناحية فيها أكتر؟", whichHasFewer:"أنهي ناحية فيها أقل؟",
+  mathAdd:"اجمعهم", mathSub:"شيل", pickAnswer:"اختار الجواب",
+  sortByShape:"اسحب كل شكل لبيته", dragToBin:"اسحبني", mixTitle:"معمل الألوان",
+  mixPick:"اختار لونين وشوف هيطلع إيه", mixResult:"طلّعت", shapeWorld:"أشكال حوالينا",
+  findThe:"دوّر على", thatIs:"ده",
+  tapAnimal:"دوس على أي حيوان تسمع صوته", whereLives:"أنا ساكن فين؟", funFact:"معلومة حلوة",
+  matchHabitat:"وصّل الحيوان ببيته", whichHabitat:"بيته فين؟",
+  habitat_forest:"الغابة", habitat_ocean:"البحر", habitat_desert:"الصحرا", habitat_farm:"المزرعة",
+  putInOrder:"رتّب الخطوات ورا بعضها", orderHint:"دوس على الخطوات من الأول للآخر",
+  orderDone:"ترتيب مظبوط!", orderWrong:"الخطوة دي بتيجي بعدين",
+  routine_teeth:"غسيل السنان", routine_hands:"غسيل الإيدين", routine_morning:"تجهيزات الصبح",
+  routine_tidy:"لمّ الألعاب", routine_bed:"تجهيزات النوم",
+  matchFeeling:"حاسس بإيه؟", whichFeeling:"أنهي وش يناسبه؟",
+  breathe:"اتنفّس مع الفقاعة", breatheIn:"خد نفس", breatheOut:"طلّع النفس",
+  breathing:"تنفّس واهدي", calmBody:"يلا نهدّي جسمنا مع بعض",
   situation:"الموقف",
-  memFind:"اعثر على الأزواج المتشابهة", patternTitle:"ما التالي؟", whatsNext:"ما التالي؟",
-  spotDiff:"اعثر على المختلف", shadowTitle:"طابق الظل", matchShadow:"أي ظل يناسب؟",
-  artTitle:"ورشة التلوين", pickPage:"اختر صورة", brush:"فرشاة", bucket:"تعبئة",
-  eraser:"ممحاة", undo:"تراجع", redo:"إعادة", stickerStamp:"ملصق", saveArt:"احفظ رسمتي",
-  myArt:"معرضي", artSaved:"تم حفظ رسمتك", clearAll:"امسح الكل",
+  memFind:"لاقي الكروت المتشابهة", patternTitle:"اللي بعده إيه؟", whatsNext:"اللي بعده إيه؟",
+  spotDiff:"لاقي الحاجة المختلفة", shadowTitle:"وصّل الظل", matchShadow:"أنهي ظل يناسب؟",
+  artTitle:"ورشة التلوين", pickPage:"اختار صورة", brush:"فرشاة", bucket:"املأ",
+  eraser:"استيكة", undo:"رجّع", redo:"كرّر", stickerStamp:"استيكر", saveArt:"احفظ رسمتي",
+  myArt:"رسوماتي", artSaved:"رسمتك اتحفظت", clearAll:"امسح الكل",
   page_animals:"قطة", page_rocket:"صاروخ", page_castle:"قلعة", page_tree:"شجرة",
-  gateTitle:"للوالدين فقط", gateHint:"اضغط مع الاستمرار على الدائرة ٣ ثوانٍ",
-  gateHold:"اضغط", dashTitle:"لوحة الوالدين", dashSub:"التقدّم والحدود والإعدادات",
-  statStars:"النجوم", statRounds:"الجولات المكتملة", statStreak:"أيام متتابعة", statTime:"آخر لعب",
-  perModule:"الجولات في كل عالم", controls:"التحكم", ageBand:"الفئة العمرية",
-  age34:"٣-٤ سنوات", age56:"٥-٦ سنوات", age78:"٧-٨ سنوات",
-  playLimit:"تذكير وقت اللعب", playLimitHint:"تذكير لطيف بعد الدقائق المختارة",
-  voiceTts:"الإرشاد الصوتي", langLock:"قفل اللغة", langLockHint:"لا يستطيع الطفل تغيير اللغة",
-  dataReset:"حذف كل البيانات", dataResetHint:"يحذف النجوم والملصقات والرسومات والإعدادات",
-  resetConfirm:"حذف كل شيء والبدء من جديد؟", resetDone:"كل شيء جديد الآن",
-  lastPlayed:"آخر لعب", never:"لم يلعب بعد",
-  celebrate_star:"حصلت على نجمة!", celebrate_sticker:"ملصق جديد!",
-  newSticker:"ملصق جديد", unlocked:"مفتوح", locked:"مغلق",
+  gateTitle:"للوالدين بس", gateHint:"دوس وامسك على الدايرة ٣ ثواني",
+  gateHold:"امسك", dashTitle:"لوحة الوالدين", dashSub:"التقدّم والحدود والإعدادات",
+  statStars:"النجوم", statRounds:"جولات خلصت", statStreak:"أيام ورا بعض", statTime:"آخر مرة لعب",
+  perModule:"الجولات في كل عالم", controls:"التحكم", ageBand:"السن",
+  age34:"٣-٤ سنين", age56:"٥-٦ سنين", age78:"٧-٨ سنين",
+  playLimit:"تذكير وقت اللعب", playLimitHint:"تنبيه لطيف بعد الدقايق اللي تختارها",
+  voiceTts:"الكلام والإرشاد", langLock:"اقفل اللغة", langLockHint:"الطفل ما يقدرش يغيّر اللغة",
+  dataReset:"امسح كل البيانات", dataResetHint:"بيمسح النجوم والاستيكرات والرسومات والإعدادات",
+  resetConfirm:"نمسح كل حاجة ونبدأ من الأول؟", resetDone:"كل حاجة بقت جديدة",
+  lastPlayed:"آخر مرة", never:"لسه ما لعبش",
+  celebrate_star:"خدت نجمة!", celebrate_sticker:"استيكر جديد!",
+  newSticker:"استيكر جديد", unlocked:"مفتوح", locked:"مقفول",
   rarity_common:"عادي", rarity_rare:"نادر", rarity_epic:"أسطوري",
-  albumTitle:"ألبوم الملصقات", albumSub:"اجمعها كلها باللعب في كل العوالم",
-  toast_saved:"تم الحفظ!", toast_reset:"تم حذف البيانات", toast_lang:"تم تغيير اللغة",
-  toast_locked:"اللغة مقفلة من الوالدين", toast_cleared:"تم مسح اللوحة",
-  timeUp:"وقت الراحة", timeUpMsg:"لعبت كثيرًا اليوم. لنأخذ راحة ونعود بعد قليل!",
-  leftHand:"وضع اليد اليسرى", leftHandHint:"ينقل أزرار الأسفل إلى الجهة الأخرى",
-  contrast:"تباين عالٍ", contrastHint:"ألوان أقوى لتسهيل القراءة",
-  motion:"تقليل الحركة", motionHint:"إيقاف الحركات المتحركة",
-  volume:"مستوى الصوت", volumeHint:"التوازن بين الأصوات والكلام",
-  backHome:"عودة للرئيسية", settings:"الإعدادات", progress:"التقدّم",
-  nothingYet:"لا شيء هنا بعد",
-  traceStart:"ابدأ من النقطة", liftFinger:"ارفع إصبعك للانتهاء",
-  savedArtTitle:"رسوماتي", deleteArt:"حذف", artDeleted:"تم حذف الرسمة"
+  albumTitle:"ألبوم الاستيكرات", albumSub:"اجمعهم كلهم باللعب في كل العوالم",
+  toast_saved:"اتحفظ!", toast_reset:"البيانات اتمسحت", toast_lang:"اللغة اتغيرت",
+  toast_locked:"اللغة مقفولة من بابا وماما", toast_cleared:"اللوحة اتمسحت",
+  timeUp:"وقت الراحة", timeUpMsg:"لعبت كتير النهارده. يلا نرتاح ونرجع بعدين!",
+  leftHand:"وضع اليد الشمال", leftHandHint:"بينقل أزرار تحت للناحية التانية",
+  contrast:"تباين عالي", contrastHint:"ألوان أقوى عشان القراية تبان",
+  motion:"تقليل الحركة", motionHint:"بيوقف الحركة والأنيميشن",
+  volume:"مستوى الصوت", volumeHint:"مستوى الأصوات والكلام",
+  backHome:"ارجع للرئيسية", settings:"الإعدادات", progress:"التقدّم",
+  nothingYet:"مفيش حاجة هنا لسه",
+  traceStart:"ابدأ من النقطة", liftFinger:"ارفع صباعك لما تخلص",
+  savedArtTitle:"رسوماتي", deleteArt:"امسح", artDeleted:"الرسمة اتمسحت"
 },
 es:{
   appName:"WONDER PALS WORLD", tagline:"Juega. Aprende. Imagina.",
@@ -913,6 +952,7 @@ es:{
   questDone:"¡Hecho!",
   langTitle:"Elige idioma", langSub:"Todo cambia al instante, también los sonidos.",
   sound:"Sonido", voice:"Voz", soundOn:"Sonido activado", soundOff:"Sonido apagado", voiceOn:"Voz activada", voiceOff:"Voz apagada",
+  pickLevel:"Elige un nivel", levelHint:"Completa un nivel para abrir el siguiente. Puedes repetir cualquiera cuando quieras.", levelDone:"¡Nivel completado!", levelMap:"Mapa", nextLevel:"Siguiente nivel", levelLocked:"Primero termina el nivel anterior",
   rounds:"rondas", round:"Ronda", level:"Nivel",
   tapToHear:"Toca una letra para oírla", trace:"Repasa la letra", traceHint:"Repasa la letra con el dedo",
   traceDone:"¡Qué trazo tan bonito!", clearTrace:"Borrar", tryAgain:"Inténtalo otra vez", greatJob:"¡Muy bien!",
@@ -986,6 +1026,7 @@ fr:{
   questDone:"Fait !",
   langTitle:"Choisir la langue", langSub:"Tout change tout de suite, même les sons.",
   sound:"Son", voice:"Voix", soundOn:"Son activé", soundOff:"Son coupé", voiceOn:"Voix activée", voiceOff:"Voix coupée",
+  pickLevel:"Choisis un niveau", levelHint:"Termine un niveau pour ouvrir le suivant. Tu peux refaire un niveau quand tu veux.", levelDone:"Niveau terminé !", levelMap:"Carte", nextLevel:"Niveau suivant", levelLocked:"Termine d abord le niveau d avant",
   rounds:"manches", round:"Manche", level:"Niveau",
   tapToHear:"Touche une lettre pour l'entendre", trace:"Repasse la lettre", traceHint:"Repasse la lettre avec ton doigt",
   traceDone:"Quel beau tracé !", clearTrace:"Effacer", tryAgain:"Essaie encore", greatJob:"Bravo !",
@@ -1136,37 +1177,37 @@ const SHAPES = [
 /* --- animals: name, habitat, synth voice, fun fact --- */
 const ANIMALS = [
   {id:"cow", e:"🐄", h:"farm", s:"moo", n:w4("Cow","بقرة","Vaca","Vache"),
-   f:w4("Cows have four stomachs and chew their food twice.","البقرة عندها أربع معدن وتمضغ طعامها مرتين.","Las vacas tienen cuatro estómagos y mastican dos veces.","La vache a quatre estomacs et mâche deux fois.")},
+   f:w4("Cows have four stomachs and chew their food twice.","البقرة عندها أربع معدن وبتاكل العشب طول اليوم.","Las vacas tienen cuatro estómagos y mastican dos veces.","La vache a quatre estomacs et mâche deux fois.")},
   {id:"sheep", e:"🐑", h:"farm", s:"bleat", n:w4("Sheep","خروف","Oveja","Mouton"),
-   f:w4("A sheep's wool keeps it warm all winter.","صوف الخروف يدفّيه طول الشتاء.","La lana de la oveja la mantiene caliente en invierno.","La laine du mouton le tient chaud tout l'hiver.")},
+   f:w4("A sheep's wool keeps it warm all winter.","صوف الخروف بيدفّيه طول الشتا.","La lana de la oveja la mantiene caliente en invierno.","La laine du mouton le tient chaud tout l'hiver.")},
   {id:"chicken", e:"🐔", h:"farm", s:"cluck", n:w4("Chicken","دجاجة","Gallina","Poule"),
-   f:w4("Chickens can remember more than 100 faces.","الدجاجة تتذكر أكثر من ١٠٠ وجه.","Las gallinas recuerdan más de 100 caras.","La poule reconnaît plus de 100 visages.")},
+   f:w4("Chickens can remember more than 100 faces.","الدجاجة بتفتكر أكتر من ١٠٠ وش.","Las gallinas recuerdan más de 100 caras.","La poule reconnaît plus de 100 visages.")},
   {id:"horse", e:"🐴", h:"farm", s:"neigh", n:w4("Horse","حصان","Caballo","Cheval"),
-   f:w4("Horses can sleep standing up.","الحصان يستطيع النوم واقفًا.","Los caballos pueden dormir de pie.","Le cheval peut dormir debout.")},
+   f:w4("Horses can sleep standing up.","الحصان يقدر ينام واقف.","Los caballos pueden dormir de pie.","Le cheval peut dormir debout.")},
   {id:"bear", e:"🐻", h:"forest", s:"growl", n:w4("Bear","دب","Oso","Ours"),
-   f:w4("Bears sleep all winter long.","الدب ينام طوال الشتاء.","Los osos duermen todo el invierno.","L'ours dort tout l'hiver.")},
+   f:w4("Bears sleep all winter long.","الدب بينام الشتا كله.","Los osos duermen todo el invierno.","L'ours dort tout l'hiver.")},
   {id:"fox", e:"🦊", h:"forest", s:"bark", n:w4("Fox","ثعلب","Zorro","Renard"),
-   f:w4("Foxes use their tail as a warm blanket.","الثعلب يستخدم ذيله كبطانية دافئة.","El zorro usa su cola como manta.","Le renard utilise sa queue comme couverture.")},
+   f:w4("Foxes use their tail as a warm blanket.","الثعلب بيستخدم ديله كبطانية دافية.","El zorro usa su cola como manta.","Le renard utilise sa queue comme couverture.")},
   {id:"owl", e:"🦉", h:"forest", s:"hoot", n:w4("Owl","بومة","Búho","Hibou"),
-   f:w4("Owls turn their heads almost all the way around.","البومة تدير رأسها شبه دورة كاملة.","Los búhos giran la cabeza casi entera.","Le hibou tourne la tête presque entièrement.")},
+   f:w4("Owls turn their heads almost all the way around.","البومة بتلف راسها لورا تقريبًا لفة كاملة.","Los búhos giran la cabeza casi entera.","Le hibou tourne la tête presque entièrement.")},
   {id:"deer", e:"🦌", h:"forest", s:"snort", n:w4("Deer","غزال","Ciervo","Cerf"),
-   f:w4("Deer hear very soft sounds from far away.","الغزال يسمع أصواتًا خفيفة من بعيد.","El ciervo oye sonidos suaves de lejos.","Le cerf entend des sons très doux de loin.")},
+   f:w4("Deer hear very soft sounds from far away.","الغزال بيسمع أصوات واطية من بعيد.","El ciervo oye sonidos suaves de lejos.","Le cerf entend des sons très doux de loin.")},
   {id:"fish", e:"🐠", h:"ocean", s:"bubble", n:w4("Fish","سمكة","Pez","Poisson"),
-   f:w4("Fish breathe through their gills.","السمكة تتنفس من خياشيمها.","Los peces respiran por las branquias.","Le poisson respire par ses branchies.")},
+   f:w4("Fish breathe through their gills.","السمكة بتتنفس من خياشيمها.","Los peces respiran por las branquias.","Le poisson respire par ses branchies.")},
   {id:"octopus", e:"🐙", h:"ocean", s:"splash", n:w4("Octopus","أخطبوط","Pulpo","Pieuvre"),
-   f:w4("An octopus has three hearts.","الأخطبوط عنده ثلاثة قلوب.","El pulpo tiene tres corazones.","La pieuvre a trois cœurs.")},
+   f:w4("An octopus has three hearts.","الأخطبوط عنده تلات قلوب.","El pulpo tiene tres corazones.","La pieuvre a trois cœurs.")},
   {id:"crab", e:"🦀", h:"ocean", s:"click", n:w4("Crab","سلطعون","Cangrejo","Crabe"),
-   f:w4("Crabs walk sideways.","السلطعون يمشي جانبًا.","Los cangrejos caminan de lado.","Le crabe marche de côté.")},
+   f:w4("Crabs walk sideways.","السلطعون بيمشي بالعرض.","Los cangrejos caminan de lado.","Le crabe marche de côté.")},
   {id:"whale", e:"🐋", h:"ocean", s:"song", n:w4("Whale","حوت","Ballena","Baleine"),
-   f:w4("The blue whale is the biggest animal on Earth.","الحوت الأزرق أكبر حيوان على الأرض.","La ballena azul es el animal más grande.","La baleine bleue est le plus grand animal.")},
+   f:w4("The blue whale is the biggest animal on Earth.","الحوت الأزرق أكبر حيوان في الدنيا.","La ballena azul es el animal más grande.","La baleine bleue est le plus grand animal.")},
   {id:"camel", e:"🐪", h:"desert", s:"grunt", n:w4("Camel","جمل","Camello","Chameau"),
-   f:w4("A camel's hump stores fat for long trips.","سنام الجمل يخزن الدهون للرحلات الطويلة.","La joroba del camello guarda grasa.","La bosse du chameau stocke de la graisse.")},
+   f:w4("A camel's hump stores fat for long trips.","سنام الجمل بيخزّن دهون للرحلات الطويلة.","La joroba del camello guarda grasa.","La bosse du chameau stocke de la graisse.")},
   {id:"lizard", e:"🦎", h:"desert", s:"chirp", n:w4("Lizard","سحلية","Lagartija","Lézard"),
-   f:w4("Lizards can drop their tail to escape.","السحلية تترك ذيلها لتهرب.","Las lagartijas sueltan la cola para escapar.","Le lézard lâche sa queue pour s'échapper.")},
+   f:w4("Lizards can drop their tail to escape.","السحلية بتسيّب ديلها وتهرب.","Las lagartijas sueltan la cola para escapar.","Le lézard lâche sa queue pour s'échapper.")},
   {id:"snake", e:"🐍", h:"desert", s:"hiss", n:w4("Snake","أفعى","Serpiente","Serpent"),
-   f:w4("Snakes smell with their tongue.","الأفعى تشم بلسانها.","Las serpientes huelen con la lengua.","Le serpent sent avec sa langue.")},
+   f:w4("Snakes smell with their tongue.","الأفعى بتشم بلسانها.","Las serpientes huelen con la lengua.","Le serpent sent avec sa langue.")},
   {id:"scorpion", e:"🦂", h:"desert", s:"click", n:w4("Scorpion","عقرب","Escorpión","Scorpion"),
-   f:w4("Scorpions glow under special light.","العقرب يضيء تحت ضوء خاص.","Los escorpiones brillan con luz especial.","Le scorpion brille sous une lumière spéciale.")}
+   f:w4("Scorpions glow under special light.","العقرب بينوّر تحت ضوء خاص.","Los escorpiones brillan con luz especial.","Le scorpion brille sous une lumière spéciale.")}
 ];
 const HABITATS = ["forest","ocean","desert","farm"];
 const HABITAT_ICON = {forest:"🌲", ocean:"🌊", desert:"🏜️", farm:"🚜"};
@@ -1174,70 +1215,70 @@ const HABITAT_ICON = {forest:"🌲", ocean:"🌊", desert:"🏜️", farm:"🚜"
 /* --- daily routines: ordered steps --- */
 const ROUTINES = [
   {id:"teeth", icon:"🪥", steps:[
-    {e:"🪥", l:w4("Take the brush","خذ الفرشاة","Coge el cepillo","Prends la brosse")},
-    {e:"🧴", l:w4("Add toothpaste","ضع المعجون","Pon pasta","Mets du dentifrice")},
-    {e:"😁", l:w4("Brush in circles","افرك في دوائر","Cepilla en círculos","Brosse en rond")},
-    {e:"💧", l:w4("Rinse with water","اشطف بالماء","Enjuaga con agua","Rince avec de l'eau")}
+    {e:"🪥", l:w4("Take the brush","هات الفرشاة","Coge el cepillo","Prends la brosse")},
+    {e:"🧴", l:w4("Add toothpaste","حط المعجون","Pon pasta","Mets du dentifrice")},
+    {e:"😁", l:w4("Brush in circles","افرك في دواير","Cepilla en círculos","Brosse en rond")},
+    {e:"💧", l:w4("Rinse with water","اشطف بقى","Enjuaga con agua","Rince avec de l'eau")}
   ]},
   {id:"hands", icon:"🧼", steps:[
-    {e:"🚰", l:w4("Turn on the water","افتح الماء","Abre el agua","Ouvre l'eau")},
-    {e:"🧼", l:w4("Add soap","ضع الصابون","Pon jabón","Mets du savon")},
-    {e:"🤲", l:w4("Rub for 20 seconds","افرُك ٢٠ ثانية","Frota 20 segundos","Frotte 20 secondes")},
-    {e:"🧻", l:w4("Dry your hands","جفّف يديك","Seca tus manos","Sèche tes mains")}
+    {e:"🚰", l:w4("Turn on the water","افتح الميّة","Abre el agua","Ouvre l'eau")},
+    {e:"🧼", l:w4("Add soap","حط الصابون","Pon jabón","Mets du savon")},
+    {e:"🤲", l:w4("Rub for 20 seconds","افرك ٢٠ ثانية","Frota 20 segundos","Frotte 20 secondes")},
+    {e:"🧻", l:w4("Dry your hands","نشّف إيديك","Seca tus manos","Sèche tes mains")}
   ]},
   {id:"morning", icon:"🌅", steps:[
-    {e:"⏰", l:w4("Wake up","استيقظ","Despiértate","Réveille-toi")},
-    {e:"🚿", l:w4("Wash your face","اغسل وجهك","Lávate la cara","Lave ton visage")},
-    {e:"👕", l:w4("Get dressed","ارتدِ ملابسك","Vístete","Habille-toi")},
-    {e:"🥣", l:w4("Eat breakfast","تناول الفطور","Desayuna","Prends le petit-déj")},
-    {e:"🎒", l:w4("Take your bag","خذ حقيبتك","Coge tu mochila","Prends ton sac")}
+    {e:"⏰", l:w4("Wake up","اصحى","Despiértate","Réveille-toi")},
+    {e:"🚿", l:w4("Wash your face","اغسل وشك","Lávate la cara","Lave ton visage")},
+    {e:"👕", l:w4("Get dressed","البس هدومك","Vístete","Habille-toi")},
+    {e:"🥣", l:w4("Eat breakfast","اتفطر","Desayuna","Prends le petit-déj")},
+    {e:"🎒", l:w4("Take your bag","خد شنطتك","Coge tu mochila","Prends ton sac")}
   ]},
   {id:"tidy", icon:"🧸", steps:[
-    {e:"🧸", l:w4("Gather the toys","اجمع الألعاب","Recoge los juguetes","Rassemble les jouets")},
-    {e:"📦", l:w4("Put them in the box","ضعها في الصندوق","Ponlos en la caja","Mets-les dans la boîte")},
-    {e:"📚", l:w4("Books on the shelf","الكتب على الرف","Libros en la estantería","Livres sur l'étagère")},
-    {e:"✨", l:w4("Look how tidy!","انظر كم هو مرتب!","¡Mira qué ordenado!","Regarde comme c'est rangé !")}
+    {e:"🧸", l:w4("Gather the toys","لمّ الألعاب","Recoge los juguetes","Rassemble les jouets")},
+    {e:"📦", l:w4("Put them in the box","حطها في الصندوق","Ponlos en la caja","Mets-les dans la boîte")},
+    {e:"📚", l:w4("Books on the shelf","رتّب الكتب على الرف","Libros en la estantería","Livres sur l'étagère")},
+    {e:"✨", l:w4("Look how tidy!","شوف بقى شكله حلو إزاي!","¡Mira qué ordenado!","Regarde comme c'est rangé !")}
   ]},
   {id:"bed", icon:"🌙", steps:[
-    {e:"🩳", l:w4("Wear pajamas","ارتدِ البيجاما","Ponte el pijama","Mets ton pyjama")},
-    {e:"🪥", l:w4("Brush your teeth","نظّف أسنانك","Cepilla tus dientes","Brosse tes dents")},
-    {e:"📖", l:w4("Read a story","اقرأ قصة","Lee un cuento","Lis une histoire")},
-    {e:"🌙", l:w4("Lights off, sleep","أطفئ النور ونم","Apaga la luz y duerme","Éteins et dors")}
+    {e:"🩳", l:w4("Wear pajamas","البس البيجاما","Ponte el pijama","Mets ton pyjama")},
+    {e:"🪥", l:w4("Brush your teeth","اغسل سنانك","Cepilla tus dientes","Brosse tes dents")},
+    {e:"📖", l:w4("Read a story","اقرا قصة","Lee un cuento","Lis une histoire")},
+    {e:"🌙", l:w4("Lights off, sleep","اطفي النور ونام","Apaga la luz y duerme","Éteins et dors")}
   ]}
 ];
 
 /* --- emotions + situations --- */
 const EMOTIONS = [
   {id:"happy", e:"😊", face:"😊", name:w4("Happy","سعيد","Feliz","Content"),
-   sit:w4("Grandma gives you the biggest hug.","جدتك تحضنك حضنًا كبيرًا.","La abuela te da un abrazo enorme.","Grand-mère te fait un gros câlin.")},
+   sit:w4("Grandma gives you the biggest hug.","جدتك حضنتك حضن كبير أوي.","La abuela te da un abrazo enorme.","Grand-mère te fait un gros câlin.")},
   {id:"calm", e:"😌", face:"😌", name:w4("Calm","هادئ","Tranquilo","Calme"),
-   sit:w4("You breathe slowly with your eyes closed.","تتنفس ببطء وعيناك مغمضتان.","Respiras despacio con los ojos cerrados.","Tu respires doucement les yeux fermés.")},
+   sit:w4("You breathe slowly with your eyes closed.","بتتنفس بالراحة وعنيك مقفولة.","Respiras despacio con los ojos cerrados.","Tu respires doucement les yeux fermés.")},
   {id:"surprised", e:"😮", face:"😮", name:w4("Surprised","متفاجئ","Sorprendido","Surpris"),
-   sit:w4("A friend jumps out and shouts surprise!","صديقك يظهر فجأة ويقول مفاجأة!","¡Un amigo salta y grita sorpresa!","Un ami surgit et crie surprise !")},
+   sit:w4("A friend jumps out and shouts surprise!","صاحبك طلع فجأة وقالك مفاجأة!","¡Un amigo salta y grita sorpresa!","Un ami surgit et crie surprise !")},
   {id:"sleepy", e:"😴", face:"😴", name:w4("Sleepy","نعسان","Con sueño","Fatigué"),
-   sit:w4("It is very late and your eyes feel heavy.","الوقت متأخر جدًا وعيناك ثقيلتان.","Es muy tarde y tus ojos pesan.","Il est très tard et tes yeux sont lourds.")},
+   sit:w4("It is very late and your eyes feel heavy.","الوقت اتأخر خالص وعنيك بقت تقيلة.","Es muy tarde y tus ojos pesan.","Il est très tard et tes yeux sont lourds.")},
   {id:"brave", e:"🦸", face:"🦸", name:w4("Brave","شجاع","Valiente","Courageux"),
-   sit:w4("You try something new even if it feels scary.","تجرّب شيئًا جديدًا حتى لو كان مخيفًا.","Pruebas algo nuevo aunque dé miedo.","Tu essaies du nouveau même si ça fait peur.")}
+   sit:w4("You try something new even if it feels scary.","جرّبت حاجة جديدة حتى لو كانت مخيفة.","Pruebas algo nuevo aunque dé miedo.","Tu essaies du nouveau même si ça fait peur.")}
 ];
 
 /* --- stickers (unlock rules are checked in the album) --- */
 const STICKERS = [
   {id:"first_star", e:"⭐", r:"common", n:w4("First Star","أول نجمة","Primera estrella","Première étoile")},
-  {id:"five_stars", e:"🌟", r:"common", n:w4("Star Friend","صديق النجوم","Amigo estrella","Ami des étoiles")},
+  {id:"five_stars", e:"🌟", r:"common", n:w4("Star Friend","صاحب النجوم","Amigo estrella","Ami des étoiles")},
   {id:"twenty_stars", e:"🏅", r:"rare", n:w4("Star Champion","بطل النجوم","Campeón","Champion")},
   {id:"fifty_stars", e:"🏆", r:"epic", n:w4("Star Legend","أسطورة النجوم","Leyenda","Légende")},
   {id:"letters_3", e:"🔤", r:"common", n:w4("Letter Explorer","مستكشف الحروف","Explorador","Explorateur")},
-  {id:"numbers_3", e:"🔢", r:"common", n:w4("Number Buddy","صديق الأرقام","Amigo números","Ami des nombres")},
+  {id:"numbers_3", e:"🔢", r:"common", n:w4("Number Buddy","صاحب الأرقام","Amigo números","Ami des nombres")},
   {id:"colors_3", e:"🎨", r:"common", n:w4("Color Wizard","ساحر الألوان","Mago color","Magicien")},
-  {id:"animals_3", e:"🦁", r:"common", n:w4("Animal Friend","صديق الحيوان","Amigo animal","Ami des animaux")},
+  {id:"animals_3", e:"🦁", r:"common", n:w4("Animal Friend","صاحب الحيوانات","Amigo animal","Ami des animaux")},
   {id:"routines_3", e:"🪥", r:"common", n:w4("Routine Hero","بطل الروتين","Héroe rutinas","Héros routine")},
   {id:"emotions_3", e:"💛", r:"rare", n:w4("Kind Heart","قلب طيب","Corazón bueno","Bon cœur")},
-  {id:"logic_3", e:"🧠", r:"rare", n:w4("Bright Mind","عقل ذكي","Mente lista","Esprit vif")},
+  {id:"logic_3", e:"🧠", r:"rare", n:w4("Bright Mind","عقل شغّال","Mente lista","Esprit vif")},
   {id:"art_1", e:"🖼️", r:"common", n:w4("Little Artist","فنان صغير","Artista","Petit artiste")},
-  {id:"art_3", e:"🖌️", r:"rare", n:w4("Art Studio","ورشة فنية","Estudio arte","Atelier d'art")},
-  {id:"all_worlds", e:"🌍", r:"epic", n:w4("World Traveler","رحّالة العالم","Viajero","Voyageur")},
-  {id:"streak_3", e:"🔥", r:"rare", n:w4("Three Days","ثلاثة أيام","Tres días","Trois jours")},
-  {id:"quest_done", e:"🎯", r:"common", n:w4("Quest Done","مهمة مكتملة","Misión hecha","Mission faite")}
+  {id:"art_3", e:"🖌️", r:"rare", n:w4("Art Studio","ورشة فن","Estudio arte","Atelier d'art")},
+  {id:"all_worlds", e:"🌍", r:"epic", n:w4("World Traveler","لفّيت العالم","Viajero","Voyageur")},
+  {id:"streak_3", e:"🔥", r:"rare", n:w4("Three Days","تلات أيام","Tres días","Trois jours")},
+  {id:"quest_done", e:"🎯", r:"common", n:w4("Quest Done","مهمة خلصت","Misión hecha","Mission faite")}
 ];
 
 /* --- module registry --- */
@@ -1267,6 +1308,7 @@ function freshState(){
     best:{letters:0,numbers:0,colors:0,animals:0,routines:0,emotions:0,logic:0,art:0},
     stickers:[],
     drawings:[],
+    levels:{},
     seenLetters:[],
     lastPlayed:{},
     streak:{count:0, last:""},
@@ -1300,6 +1342,7 @@ function loadState(){
       S.streak = Object.assign({count:0,last:""}, p.streak||{});
       S.stickers = Array.isArray(p.stickers)?p.stickers:[];
       S.drawings = Array.isArray(p.drawings)?p.drawings:[];
+      S.levels = (p.levels && typeof p.levels==="object") ? p.levels : {};
       S.seenLetters = Array.isArray(p.seenLetters)?p.seenLetters:[];
       if(!S.quests || S.quests.day!==dayKey(new Date())){
         S.quests = {day:dayKey(new Date()), q1:0, q2:0, q3:0, claimed:[]};
@@ -1720,6 +1763,12 @@ function checkStickers(silent){
 }
 function finishRound(moduleId, opts){
   opts=opts||{};
+  if(session && session.module===moduleId){
+    S.lastPlayed[moduleId] = Date.now();
+    persistNow();
+    if(opts.then) opts.then();
+    return;
+  }
   S.rounds[moduleId] = (S.rounds[moduleId]||0)+1;
   S.lastPlayed[moduleId] = Date.now();
   questAdd("q1", 1);
@@ -1757,9 +1806,11 @@ function render(){
   if(!stage) return;
   Speech.stop();
   currentModule = (view.name==="module") ? view.params.id : null;
+  if(view.name!=="module") session = null;
   stage.classList.toggle("stage-art", currentModule==="art");
   switch(view.name){
     case "home": stage.innerHTML=viewHome(); afterHome(); break;
+    case "levels": stage.innerHTML=viewLevels(view.params.id); break;
     case "album": stage.innerHTML=viewAlbum(); break;
     case "parent": stage.innerHTML=viewParent(); afterParent(); break;
     case "module": stage.innerHTML='<div id="module-root"></div>'; openModule(view.params.id); break;
@@ -1821,10 +1872,10 @@ const MASCOT_SVG =
 
 function viewHome(){
   const cards = MODULES.map(function(m){
-    const rounds = S.rounds[m.id]||0;
+    const lvStars = (typeof levelTotal==="function") ? levelTotal(m.id) : 0;
     return '<button class="mod-card '+m.cls+'" data-act="open-module" data-val="'+m.id+'">'+
       '<span class="m-emoji">'+m.icon+'</span>'+
-      (rounds>0?'<span class="m-badge'+(rounds>=3?" full":"")+'">'+rounds+' ✓</span>':'')+
+      (lvStars>0?'<span class="m-badge'+(lvStars>=12?" full":"")+'">⭐ '+lvStars+'</span>':'')+
       '<span>'+
         '<span class="m-name" style="display:block">'+esc(t("mod_"+m.id))+'</span>'+
         '<span class="m-desc" style="display:block">'+esc(t("mod_"+m.id+"_d"))+'</span>'+
@@ -2074,7 +2125,7 @@ const ACTIONS = {
   },
   "back": function(){ back(); },
   "close-modal": function(){ closeModal(); },
-  "open-module": function(el,val){ go("module",{id:val}); },
+  "open-module": function(el,val){ go("levels",{id:val}); },
   "lock-parent": function(){ parentUnlocked=false; render(); },
   "toggle": function(el,val){
     S.settings[val] = !S.settings[val];
@@ -2323,7 +2374,7 @@ function initTrace(){
       done = true;
       S.seenLetters.push(lettersState.set+":"+L.ch);
       if(S.seenLetters.length>200) S.seenLetters=S.seenLetters.slice(-200);
-      awardStar(1);
+      awardStar(1); moduleCorrect();
       persistNow();
       if(hint) hint.textContent = t("traceDone");
       celebrate("✍️", t("traceDone"), "+1 ⭐", function(){
@@ -2407,7 +2458,9 @@ const numbersState = { mode:"count", target:0, count:0, right:0, answered:false,
 
 function numMax(){
   const band = S.settings.ageBand;
-  return band==="3-4" ? 6 : (band==="5-6" ? 12 : 20);
+  let base = band==="3-4" ? 6 : (band==="5-6" ? 12 : 20);
+  if(session) base += session.level*2;
+  return base;
 }
 function nextNumbersRound(){
   const modes = ["count","compare","math"];
@@ -2499,7 +2552,7 @@ function numbersCorrect(el){
   if(numbersState.answered) return;
   numbersState.answered=true;
   SFX.success();
-  awardStar(1);
+  awardStar(1); moduleCorrect();
   numbersState.right++;
   if(el) el.classList.add("good");
   setTimeout(function(){
@@ -2513,7 +2566,7 @@ function numbersCorrect(el){
 }
 ACTIONS["count-tap"] = function(el,val){
   const i = parseInt(val,10);
-  if(i!==numbersState.count) { SFX.error(); return; }
+  if(i!==numbersState.count) { SFX.error(); noteMistake(); return; }
   numbersState.count++;
   SFX.pop(numbersState.count);
   Speech.say(String(numbersState.count));
@@ -2525,7 +2578,7 @@ ACTIONS["num-answer"] = function(el,val){
   if(v===correct) numbersCorrect(el);
   else {
     el.classList.add("bad");
-    SFX.error();
+    SFX.error(); noteMistake();
     setTimeout(function(){ el.classList.remove("bad"); }, 420);
   }
 };
@@ -2537,7 +2590,7 @@ ACTIONS["num-compare"] = function(el,val){
   if(val===correct){
     el.classList.add("good");
     SFX.chime(3);
-    awardStar(1);
+    awardStar(1); moduleCorrect();
     numbersState.right++;
     numbersState.answered=true;
     setTimeout(function(){
@@ -2547,7 +2600,7 @@ ACTIONS["num-compare"] = function(el,val){
       } else nextNumbersRound();
     }, 800);
   } else {
-    SFX.error();
+    SFX.error(); noteMistake();
     el.classList.add("bad");
     setTimeout(function(){ el.classList.remove("bad"); }, 420);
   }
@@ -2726,7 +2779,7 @@ function tryDrop(tk, bin){
     tk.classList.remove("draggable");
     tk.setAttribute("data-done","1");
     if(colorsState.placed>=colorsState.tokens.length){
-      awardStar(1);
+      awardStar(1); moduleCorrect();
       colorsState.right++;
       setTimeout(function(){
         if(colorsState.right>=3){
@@ -2736,7 +2789,7 @@ function tryDrop(tk, bin){
       }, 600);
     }
   } else {
-    SFX.error();
+    SFX.error(); noteMistake();
     tk.style.animation="wobble .4s ease";
     setTimeout(function(){ tk.style.animation=""; }, 420);
   }
@@ -2794,7 +2847,7 @@ ACTIONS["mix-pick"] = function(el,val){
     SFX.success();
     renderColors();
     if(st.mixTarget && res.id===st.mixTarget.id){
-      awardStar(1);
+      awardStar(1); moduleCorrect();
       colorsState.right++;
       setTimeout(function(){
         if(colorsState.right>=2){
@@ -2813,7 +2866,7 @@ ACTIONS["shape-answer"] = function(el,val){
   if(!round) return;
   if(val===round.shape.id){
     SFX.success();
-    awardStar(1);
+    awardStar(1); moduleCorrect();
     colorsState.right++;
     el.classList.add("good");
     setTimeout(function(){
@@ -2823,7 +2876,7 @@ ACTIONS["shape-answer"] = function(el,val){
       } else newShapeRound();
     }, 700);
   } else {
-    SFX.error();
+    SFX.error(); noteMistake();
     el.style.animation="wobble .4s ease";
     setTimeout(function(){ el.style.animation=""; }, 420);
   }
@@ -2908,7 +2961,7 @@ ACTIONS["habitat-answer"] = function(el,val){
   if(val===a.h){
     el.classList.add("good");
     SFX.success();
-    awardStar(1);
+    awardStar(1); moduleCorrect();
     animalsState.right++;
     setTimeout(function(){
       if(animalsState.right>=3){
@@ -2917,7 +2970,7 @@ ACTIONS["habitat-answer"] = function(el,val){
       } else { animalsState.current=pick(ANIMALS); renderAnimals(); }
     }, 800);
   } else {
-    SFX.error();
+    SFX.error(); noteMistake();
     el.style.animation="wobble .4s ease";
     setTimeout(function(){ el.style.animation=""; }, 420);
   }
@@ -2979,14 +3032,14 @@ ACTIONS["step-tap"] = function(el,val){
     renderRoutines();
     if(st.placed.length===ROUTINES[st.idx].steps.length){
       SFX.success();
-      awardStar(1);
+      awardStar(1); moduleCorrect();
       setTimeout(function(){
         finishRound("routines", {emoji:"✅", title:t("orderDone"), sub:t("routine_"+ROUTINES[st.idx].id),
           then:function(){ startRoutine((st.idx+1)%ROUTINES.length); }});
       }, 500);
     }
   } else {
-    SFX.error();
+    SFX.error(); noteMistake();
     toast(t("orderWrong"));
     el.style.animation="wobble .4s ease";
     setTimeout(function(){ el.style.animation=""; }, 420);
@@ -3060,7 +3113,7 @@ ACTIONS["emotion-answer"] = function(el,val){
   if(!e) return;
   if(val===e.id){
     SFX.success();
-    awardStar(1);
+    awardStar(1); moduleCorrect();
     emotionsState.right++;
     el.classList.add("picked");
     Speech.say(wv(e.name));
@@ -3071,7 +3124,7 @@ ACTIONS["emotion-answer"] = function(el,val){
       } else newEmotionRound();
     }, 900);
   } else {
-    SFX.error();
+    SFX.error(); noteMistake();
     el.style.animation="wobble .4s ease";
     setTimeout(function(){ el.style.animation=""; }, 420);
   }
@@ -3102,7 +3155,7 @@ function startBreathing(){
       emotionsState.breatheCycle++;
       if(emotionsState.breatheCycle>=3){
         stopBreathing();
-        awardStar(1);
+        awardStar(1); moduleCorrect();
         setTimeout(function(){
           finishRound("emotions", {emoji:"🫧", title:t("wellDone"), sub:t("breathing"),
             then:function(){ emotionsState.mode="match"; newEmotionRound(); }});
@@ -3129,7 +3182,9 @@ const LOGIC_EMOJI = ["🐶","🐱","🐼","🦊","🐸","🐵","🦄","🐢","�
 
 function memPairs(){
   const band=S.settings.ageBand;
-  return band==="3-4" ? 2 : (band==="5-6" ? 3 : 6);
+  let p = band==="3-4" ? 2 : (band==="5-6" ? 3 : 6);
+  if(session) p = Math.min(8, p + Math.floor(session.level/2));
+  return p;
 }
 function memCols(){
   const band=S.settings.ageBand;
@@ -3235,7 +3290,7 @@ function renderLogic(){
 }
 function logicCorrect(extra){
   SFX.success();
-  awardStar(1);
+  awardStar(1); moduleCorrect();
   logicState.right++;
   setTimeout(function(){
     if(logicState.right>=3){
@@ -3278,7 +3333,7 @@ ACTIONS["mem-flip"] = function(el,val){
       st.flipped=[];
       st.matched++;
       SFX.chime(st.matched);
-      awardStar(1);
+      awardStar(1); moduleCorrect();
       renderLogic();
       if(st.matched>=st.cards.length/2){
         logicState.right=0;
@@ -3288,7 +3343,7 @@ ACTIONS["mem-flip"] = function(el,val){
       }
     } else {
       st.lock=true;
-      SFX.error();
+      SFX.error(); noteMistake();
       setTimeout(function(){
         a.up=false; b.up=false;
         st.flipped=[];
@@ -3302,19 +3357,19 @@ ACTIONS["pattern-answer"] = function(el,val){
   const p=logicState.pattern;
   if(!p) return;
   if(val===p.answer){ el.classList.add("good"); logicCorrect(); }
-  else { SFX.error(); el.classList.add("bad"); setTimeout(function(){ el.classList.remove("bad"); }, 420); }
+  else { SFX.error(); noteMistake(); el.classList.add("bad"); setTimeout(function(){ el.classList.remove("bad"); }, 420); }
 };
 ACTIONS["diff-answer"] = function(el,val){
   const d=logicState.diff;
   if(!d) return;
   if(parseInt(val,10)===d.odd){ el.style.background="#d8ffe9"; logicCorrect(); }
-  else { SFX.error(); el.style.animation="wobble .4s ease"; setTimeout(function(){ el.style.animation=""; }, 420); }
+  else { SFX.error(); noteMistake(); el.style.animation="wobble .4s ease"; setTimeout(function(){ el.style.animation=""; }, 420); }
 };
 ACTIONS["shadow-answer"] = function(el,val){
   const s=logicState.shadow;
   if(!s) return;
   if(val===s.a.id){ el.style.background="#d8ffe9"; logicCorrect(); }
-  else { SFX.error(); el.style.animation="wobble .4s ease"; setTimeout(function(){ el.style.animation=""; }, 420); }
+  else { SFX.error(); noteMistake(); el.style.animation="wobble .4s ease"; setTimeout(function(){ el.style.animation=""; }, 420); }
 };
 MODULE_BODY["logic"] = function(){
   if(!logicState.cards.length) buildMemory();
@@ -3571,7 +3626,7 @@ ACTIONS["art-undo"] = function(){
   const c=$("#artCanvas"); if(!c) return;
   const ctx=c.getContext("2d");
   const prev=artState.undo.pop();
-  if(!prev){ SFX.error(); return; }
+  if(!prev){ SFX.error(); noteMistake(); return; }
   artState.redo.push(ctx.getImageData(0,0,c.width,c.height));
   ctx.putImageData(prev,0,0);
   SFX.whoosh();
@@ -3580,7 +3635,7 @@ ACTIONS["art-redo"] = function(){
   const c=$("#artCanvas"); if(!c) return;
   const ctx=c.getContext("2d");
   const next=artState.redo.pop();
-  if(!next){ SFX.error(); return; }
+  if(!next){ SFX.error(); noteMistake(); return; }
   artState.undo.push(ctx.getImageData(0,0,c.width,c.height));
   ctx.putImageData(next,0,0);
   SFX.whoosh();
@@ -3604,13 +3659,13 @@ ACTIONS["art-save"] = function(){
   if(!c) return;
   let data;
   try{ data = c.toDataURL("image/jpeg",0.72); }catch(e){ data=null; }
-  if(!data){ SFX.error(); return; }
+  if(!data){ SFX.error(); noteMistake(); return; }
   const rec = {id:"d"+Date.now(), ts:Date.now(), page:artState.page, data:data};
   S.drawings.push(rec);
   if(S.drawings.length>12) S.drawings = S.drawings.slice(-12);
   persistNow();
   questAdd("q3",1);
-  awardStar(1);
+  awardStar(1); moduleCorrect();
   SFX.fanfare();
   confettiBurst(20);
   toast(t("artSaved"));
@@ -3638,6 +3693,136 @@ ACTIONS["art-del"] = function(el,val){
   ACTIONS["art-gallery"]();
 };
 MODULE_BODY["art"] = renderArt;
+/* ============================================================
+   22. LEVELS: 6 graded stages per world, stars, unlocking
+   ============================================================ */
+const LEVEL_COUNT = 6;
+
+function levelsOf(id){
+  if(!S.levels) S.levels = {};
+  if(!Array.isArray(S.levels[id])) S.levels[id] = [0,0,0,0,0,0];
+  while(S.levels[id].length < LEVEL_COUNT) S.levels[id].push(0);
+  return S.levels[id];
+}
+function levelTotal(id){
+  return levelsOf(id).reduce(function(a,b){ return a+(b||0); },0);
+}
+function levelUnlocked(id, idx){
+  if(idx===0) return true;
+  return (levelsOf(id)[idx-1]||0) > 0;
+}
+function levelTasks(id, idx){
+  if(id==="art") return 4;
+  return 5 + Math.floor(idx*3/5); /* 5,5,6,6,7,8 */
+}
+
+/* --- the level map --- */
+function viewLevels(id){
+  const mod = MODULES.filter(function(m){ return m.id===id; })[0] || MODULES[0];
+  const lv = levelsOf(id);
+  const got = levelTotal(id);
+  const max = LEVEL_COUNT*3;
+  const offsets = [0, 22, 44, 44, 22, 0];
+  const nodes = [];
+  for(let i=0;i<LEVEL_COUNT;i++){
+    const stars = lv[i]||0;
+    const unlocked = levelUnlocked(id,i);
+    const done = stars>0;
+    const cls = !unlocked ? "locked" : (done ? "done" : "open");
+    let starRow = "";
+    for(let s=0;s<3;s++){
+      starRow += '<span class="lv-star'+(s<stars?" on":"")+'">★</span>';
+    }
+    nodes.push(
+      '<button class="lv-node '+cls+'" data-act="play-level" data-val="'+id+':'+i+'" style="margin-inline-start:'+offsets[i]+'px">'+
+        '<span class="lv-ring">'+(unlocked ? (i+1) : "🔒")+'</span>'+
+        '<span class="lv-meta">'+
+          '<span class="lv-name">'+esc(t("level"))+' '+(i+1)+'</span>'+
+          '<span class="lv-stars">'+starRow+'</span>'+
+        '</span>'+
+      '</button>');
+  }
+  return '<div class="view">'+
+    '<div class="mod-head">'+
+      '<button class="back" data-act="back">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("mod_"+mod.id))+'</div><div class="s">'+esc(t("pickLevel"))+'</div></div>'+
+      '<span class="pill" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.25)">⭐ '+got+'/'+max+'</span>'+
+    '</div>'+
+    '<div class="lv-path">'+nodes.join("")+'</div>'+
+    '<div class="card" style="margin-top:14px;text-align:center">'+
+      '<p class="muted" style="font-size:11.5px;line-height:1.5">'+esc(t("levelHint"))+'</p>'+
+    '</div>'+
+    '<div style="height:10px"></div>'+
+  '</div>';
+}
+
+/* --- a level session --- */
+let session = null;
+function startLevel(id, idx){
+  if(!levelUnlocked(id, idx)){ SFX.error(); toast(t("levelLocked")); return; }
+  session = { module:id, level:idx, tasks:levelTasks(id, idx), done:0, mistakes:0 };
+  lettersState.idx = null;
+  numbersState.right = 0; numbersState.mode = "count";
+  colorsState.right = 0; colorsState.mode = "sort";
+  emotionsState.right = 0; emotionsState.mode = "match";
+  logicState.right = 0;
+  animalsState.right = 0; animalsState.mode = "explore"; animalsState.current = null;
+  go("module", {id:id});
+}
+function moduleCorrect(){
+  if(!session) return;
+  session.done++;
+  if(session.done >= session.tasks){ endLevel(); }
+}
+function noteMistake(){
+  if(!session) return;
+  session.mistakes++;
+}
+function endLevel(){
+  if(!session) return;
+  const id = session.module, idx = session.level;
+  const stars = session.mistakes===0 ? 3 : (session.mistakes===1 ? 2 : 1);
+  const lv = levelsOf(id);
+  if(stars > (lv[idx]||0)) lv[idx] = stars;
+  S.rounds[id] = (S.rounds[id]||0)+1;
+  S.lastPlayed[id] = Date.now();
+  questAdd("q1", 1);
+  persistNow();
+  checkStickers();
+  session = null;
+  SFX.fanfare();
+  confettiBurst(stars>=3?46:26);
+  const nextIdx = idx+1;
+  const hasNext = nextIdx < LEVEL_COUNT;
+  let starHtml = "";
+  for(let s=0;s<3;s++){ starHtml += '<span class="big-star'+(s<stars?" on":"")+'">★</span>'; }
+  openSheet(
+    '<div class="center" style="padding:4px 0 2px">'+
+      '<div class="big-stars">'+starHtml+'</div>'+
+      '<h3 style="margin-top:10px">'+esc(t("levelDone"))+'</h3>'+
+      '<p class="sub">'+esc(t("mod_"+id))+' · '+esc(t("level"))+' '+(idx+1)+'</p>'+
+    '</div>'+
+    '<div class="row" style="gap:8px;margin-top:6px">'+
+      '<button class="btn grow" data-act="level-map" data-val="'+id+'">🗺️ '+esc(t("levelMap"))+'</button>'+
+      (hasNext ? '<button class="btn primary grow" data-act="next-level" data-val="'+id+':'+nextIdx+'">'+esc(t("nextLevel"))+' ▶</button>' : '')+
+    '</div>', {center:true});
+}
+
+ACTIONS["play-level"] = function(el,val){
+  const parts = String(val).split(":");
+  startLevel(parts[0], parseInt(parts[1],10));
+};
+ACTIONS["level-map"] = function(el,val){
+  closeModal();
+  view = {name:"levels", params:{id:val}};
+  navStack = [];
+  render();
+};
+ACTIONS["next-level"] = function(el,val){
+  closeModal();
+  const parts = String(val).split(":");
+  startLevel(parts[0], parseInt(parts[1],10));
+};
 
 /* ============================================================
    12. BOOT
