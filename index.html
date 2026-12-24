@@ -707,7 +707,10 @@ html[data-handed="left"] .bottombar{flex-direction:row-reverse;}
 .lv-path::before{
   content:"";position:absolute;inset-block:14px;inset-inline-start:36px;width:4px;border-radius:4px;
   background:repeating-linear-gradient(180deg,rgba(255,255,255,.34) 0 9px,transparent 9px 18px);
+  transform-origin:top center;
+  animation:pathGrow .85s cubic-bezier(.2,.9,.25,1) both;
 }
+@keyframes pathGrow{from{transform:scaleY(0);opacity:.2;}to{transform:scaleY(1);opacity:1;}}
 .lv-node{
   position:relative;display:flex;align-items:center;gap:10px;
   padding:7px 12px 7px 7px;border-radius:22px;max-width:262px;
@@ -755,6 +758,7 @@ html[data-motion="reduced"] *::after{
   transition-duration:.001ms !important;
 }
 html[data-motion="reduced"] .confetti{display:none;}
+html[data-motion="reduced"] .lv-path::before{animation:none;}
 
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important;animation-iteration-count:1 !important;}
