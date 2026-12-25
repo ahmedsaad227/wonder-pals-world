@@ -1129,6 +1129,65 @@ body[data-weather="clouds"] .hero::after{opacity:.7;}
 .rec-row .tool{width:34px;height:34px;font-size:15px;border-radius:10px;}
 .rec-ok{font-size:9px;font-weight:900;color:#0d6b46;background:#e8fff4;border-radius:99px;padding:2px 6px;}
 .rec-no{font-size:10px;color:#9fb0c7;}
+
+/* play room */
+.play-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.play-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px;border-radius:18px;
+  background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.18);color:var(--ink-on-dark);}
+.play-tile span{font-size:28px;}
+.play-tile b{font-size:10.5px;font-weight:800;text-align:center;line-height:1.25;}
+.play-tile:active{transform:scale(.95);}
+.house{position:relative;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-1);}
+.house-wall{position:absolute;inset:0 0 30% 0;background:linear-gradient(180deg,#ffe9c7,#ffd7a3);}
+.house-floor{position:absolute;inset:70% 0 0 0;background:linear-gradient(180deg,#c98f5a,#a2703f);}
+.house-mosha{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);}
+.house-item{position:absolute;transform:translate(-50%,-50%);font-size:30px;width:46px;height:46px;border-radius:14px;
+  display:grid;place-items:center;background:rgba(255,255,255,.55);box-shadow:0 3px 8px rgba(0,0,0,.15);}
+.house-item.on{background:rgba(255,255,255,.9);}
+.house-item.locked{opacity:.55;background:rgba(0,0,0,.08);}
+.mos-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;background:#dfe8f4;padding:6px;border-radius:14px;}
+.mos-cell{aspect-ratio:1/1;border-radius:3px;background:#f2f6fd;}
+.mos-palette{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.mos-palette .color-dot{width:34px;height:34px;flex:0 0 auto;}
+.stage-box{position:relative;width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#2b3a55,#4a5f85);box-shadow:var(--shadow-2);}
+.stage-box .curtain{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#a3283a,#d13c53);
+  transition:transform .5s ease;z-index:3;}
+.stage-box .curtain.left{left:0;transform-origin:left;}
+.stage-box .curtain.right{right:0;transform-origin:right;}
+.stage-box.closed .curtain.left{transform:scaleX(1);}
+.stage-box .curtain.left{transform:scaleX(.18);}
+.stage-box .curtain.right{transform:scaleX(.18);}
+.stage-box.closed .curtain.right{transform:scaleX(1);}
+.puppets{position:absolute;inset:auto 0 6% 0;display:flex;justify-content:center;gap:10px;z-index:2;}
+.puppet{background:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));}
+.puppet:active{transform:translateY(-6px);}
+.puppet-bubble{position:absolute;top:8%;left:50%;transform:translateX(-50%) scale(.9);opacity:0;
+  background:#fff;color:#16233a;font-size:12px;font-weight:800;padding:8px 12px;border-radius:14px;
+  max-width:80%;text-align:center;transition:.25s ease;z-index:4;}
+.puppet-bubble.show{opacity:1;transform:translateX(-50%) scale(1);}
+.booth{display:grid;place-items:center;padding:12px;border-radius:22px;
+  background:linear-gradient(160deg,#ffd3e0,#d6ecff);box-shadow:var(--shadow-1);}
+.booth-frame{position:relative;width:200px;height:250px;border-radius:18px;background:#fff;
+  display:grid;place-items:center;box-shadow:inset 0 0 0 6px #fff,0 10px 24px rgba(0,0,0,.15);overflow:hidden;}
+.booth-pal{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);}
+.booth-hat{position:absolute;top:6px;font-size:44px;}
+.pad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.pad{aspect-ratio:1/1;border-radius:16px;font-size:16px;font-weight:900;color:#16233a;
+  background:linear-gradient(160deg,#fff3c4,#ffd166);box-shadow:0 6px 0 rgba(0,0,0,.12);}
+.pad:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.12);}
+.btn.rec{background:linear-gradient(160deg,#ff8f8f,#e8503a);color:#fff;}
+.cut-row{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:none;}
+.cut-row::-webkit-scrollbar{display:none;}
+.pals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.pal-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:18px;
+  background:var(--card);box-shadow:var(--shadow-1);color:var(--ink);font-size:11px;}
+.pal-card b{font-weight:900;}
+.pal-card:active{transform:scale(.95);}
+
+.house-mosha{top:57%;}
+.stage-box .puppets{bottom:4%;}
 </style>
 </head>
 <body>
@@ -1222,6 +1281,17 @@ en:{
   statStars:"Stars earned", statRounds:"Rounds finished", statStreak:"Day streak", statTime:"Last played",
   resetProgress:"Reset progress only", resetProgressHint:"Stars and stages go back to zero, stickers and drawings stay.",
   combo:"in a row", tryAgain2:"Good try! One more",
+  playTitle:"Mosha studio", playSub:"Nine things to make and play", houseTitle:"Mosha's house",
+  houseSub:"Spend stars to fill the room", houseNext:"Next item at", houseAll:"The room is complete!",
+  houseLocked:"Needs stars", palsTitle:"Mosha's friends", palsSub:"Six friends, six colours",
+  mosaicTitle:"Mosaic", mosaicSub:"Tap tiles to build a picture", clayTitle:"Clay",
+  claySub:"Shape it with your finger", puppetTitle:"Puppet theatre", puppetSub:"Tap a friend to make them talk",
+  puppetCurtain:"Curtain", puppetStory:"Tell a story", boothTitle:"Photo booth",
+  boothSub:"Pick a hat and take a photo", boothNext:"Next friend", boothSnap:"Take the photo",
+  makerTitle:"Music maker", makerSub:"16 pads, record 5 seconds", makerRec:"Record", makerPlay:"Play",
+  makerHint:"Tap record, play the pads for 5 seconds, then press play", makerEmpty:"Nothing recorded yet",
+  soundPaintTitle:"Sound painting", soundPaintSub:"Your voice draws", soundPaintStart:"Start the mic",
+  cutTitle:"Cut & paste", cutSub:"Add shapes to the scene", clear:"Clear",
   recTitle:"Record your voice", recShort:"20 lines, one take each", recHow:"Record in a quiet room, close to the mic. Every line is 2-3 seconds. Tap the mic, it stops by itself after 3 seconds.",
   recZip:"Download all recordings", recAfter:"The files are named exactly like the manifest (for example ar-01-correct.webm). Drop them in audio/human/ and set recorded to true.",
   recSaved:"Recorded", recEmpty:"Nothing recorded yet", recNoMic:"No microphone available",
@@ -1325,6 +1395,17 @@ ar:{
   statStars:"النجوم", statRounds:"جولات خلصت", statStreak:"أيام ورا بعض", statTime:"آخر مرة لعب",
   resetProgress:"امسح التقدم بس", resetProgressHint:"النجوم والمراحل ترجع من الأول، والاستيكرات والرسومات تفضل.",
   combo:"على التوالي", tryAgain2:"محاولة حلوة! جرّب تاني",
+  playTitle:"استوديو موشا", playSub:"تسع حاجات تعملها وتلعبها", houseTitle:"بيت موشا",
+  houseSub:"اصرف نجوم تملّي الأوضة", houseNext:"الحاجة اللي بعدها بـ", houseAll:"الأوضة كملت!",
+  houseLocked:"محتاجة نجوم", palsTitle:"أصحاب موشا", palsSub:"ستة أصحاب بست ألوان",
+  mosaicTitle:"موزاييك", mosaicSub:"دوس على المربعات تعمل صورة", clayTitle:"صلصال",
+  claySub:"شكّله بصباعك", puppetTitle:"مسرح العرائس", puppetSub:"دوس على صاحب يخليك تتكلم",
+  puppetCurtain:"الستارة", puppetStory:"احكي قصة", boothTitle:"فوتو بوث",
+  boothSub:"اختار طاقية واخد صورة", boothNext:"الصاحب اللي بعده", boothSnap:"خد الصورة",
+  makerTitle:"صانع الموسيقى", makerSub:"١٦ زرار، سجّل ٥ ثواني", makerRec:"سجّل", makerPlay:"شغّل",
+  makerHint:"دوس سجّل، العب على الأزرار ٥ ثواني، وبعدها دوس شغّل", makerEmpty:"لسه مفيش تسجيل",
+  soundPaintTitle:"رسم بصوت", soundPaintSub:"صوتك هو الفرشاة", soundPaintStart:"شغّل المايك",
+  cutTitle:"قص ولزق", cutSub:"ضيف أشكال على المشهد", clear:"امسح",
   recTitle:"سجّل صوتك", recShort:"٢٠ جملة، تسجيل لكل واحدة", recHow:"سجّل في أوضة هادية وقريب من المايك. كل جملة ٢-٣ ثواني. دوس على المايك وهو بيقف لوحده بعد ٣ ثواني.",
   recZip:"نزّل كل التسجيلات", recAfter:"أسماء الملفات زي المانيفست بالظبط (مثال: ar-01-correct.webm). حطها في audio/human/ وخلي recorded بـ true.",
   recSaved:"اتسجلت", recEmpty:"لسه مفيش تسجيل", recNoMic:"مفيش مايك متاح",
@@ -1428,6 +1509,17 @@ es:{
   statStars:"Estrellas", statRounds:"Rondas terminadas", statStreak:"Días seguidos", statTime:"Última vez",
   resetProgress:"Borrar solo el progreso", resetProgressHint:"Las estrellas y etapas vuelven a cero; pegatinas y dibujos se quedan.",
   combo:"seguidas", tryAgain2:"¡Buen intento! Otra vez",
+  playTitle:"Estudio de Mosha", playSub:"Nueve cosas para hacer y jugar", houseTitle:"La casa de Mosha",
+  houseSub:"Gasta estrellas para llenar la habitación", houseNext:"Siguiente objeto a", houseAll:"¡La habitación está completa!",
+  houseLocked:"Necesita estrellas", palsTitle:"Los amigos de Mosha", palsSub:"Seis amigos, seis colores",
+  mosaicTitle:"Mosaico", mosaicSub:"Toca las piezas para crear", clayTitle:"Plastilina",
+  claySub:"Dale forma con el dedo", puppetTitle:"Teatro de títeres", puppetSub:"Toca un amigo para que hable",
+  puppetCurtain:"Telón", puppetStory:"Contar un cuento", boothTitle:"Cabina de fotos",
+  boothSub:"Elige un sombrero y hazte una foto", boothNext:"Otro amigo", boothSnap:"Hacer la foto",
+  makerTitle:"Creador de música", makerSub:"16 botones, graba 5 segundos", makerRec:"Grabar", makerPlay:"Reproducir",
+  makerHint:"Graba, toca los botones 5 segundos y luego reproduce", makerEmpty:"Nada grabado",
+  soundPaintTitle:"Pintura con sonido", soundPaintSub:"Tu voz dibuja", soundPaintStart:"Encender el micro",
+  cutTitle:"Corta y pega", cutSub:"Añade formas a la escena", clear:"Borrar",
   recTitle:"Graba tu voz", recShort:"20 frases, una toma cada una", recHow:"Graba en una habitación silenciosa, cerca del micro. Cada frase dura 2-3 segundos. Toca el micro y se detiene solo.",
   recZip:"Descargar todas las grabaciones", recAfter:"Los archivos se llaman igual que el manifiesto (por ejemplo ar-01-correct.webm). Ponlos en audio/human/ y marca recorded como true.",
   recSaved:"Grabado", recEmpty:"Aún no hay grabaciones", recNoMic:"No hay micrófono",
@@ -1531,6 +1623,17 @@ fr:{
   statStars:"Étoiles", statRounds:"Manches finies", statStreak:"Jours de suite", statTime:"Dernière partie",
   resetProgress:"Effacer seulement la progression", resetProgressHint:"Les étoiles et étapes reviennent à zéro ; autocollants et dessins restent.",
   combo:"d'affilée", tryAgain2:"Bel essai ! Encore une fois",
+  playTitle:"Studio Mosha", playSub:"Neuf choses à faire et à jouer", houseTitle:"La maison de Mosha",
+  houseSub:"Dépense des étoiles pour remplir la pièce", houseNext:"Prochain objet à", houseAll:"La pièce est complète !",
+  houseLocked:"Il faut des étoiles", palsTitle:"Les amis de Mosha", palsSub:"Six amis, six couleurs",
+  mosaicTitle:"Mosaïque", mosaicSub:"Tape les cases pour créer", clayTitle:"Pâte à modeler",
+  claySub:"Modèle avec ton doigt", puppetTitle:"Théâtre de marionnettes", puppetSub:"Tape un ami pour le faire parler",
+  puppetCurtain:"Rideau", puppetStory:"Raconter une histoire", boothTitle:"Photomaton",
+  boothSub:"Choisis un chapeau et prends une photo", boothNext:"Ami suivant", boothSnap:"Prendre la photo",
+  makerTitle:"Créateur de musique", makerSub:"16 pads, enregistre 5 secondes", makerRec:"Enregistrer", makerPlay:"Jouer",
+  makerHint:"Enregistre, joue 5 secondes puis appuie sur jouer", makerEmpty:"Rien d'enregistré",
+  soundPaintTitle:"Peinture sonore", soundPaintSub:"Ta voix dessine", soundPaintStart:"Activer le micro",
+  cutTitle:"Couper et coller", cutSub:"Ajoute des formes à la scène", clear:"Effacer",
   recTitle:"Enregistre ta voix", recShort:"20 phrases, une prise chacune", recHow:"Enregistre dans une pièce calme, près du micro. Chaque phrase dure 2-3 secondes. Touche le micro, il s'arrête seul.",
   recZip:"Télécharger tous les enregistrements", recAfter:"Les fichiers portent le nom du manifeste (par exemple ar-01-correct.webm). Place-les dans audio/human/ et mets recorded à true.",
   recSaved:"Enregistré", recEmpty:"Aucun enregistrement", recNoMic:"Pas de micro",
@@ -2571,6 +2674,8 @@ function viewHome(){
       '<button class="quick" data-act="nav-math">➕<span>'+esc(t("mathTitle"))+'</span></button>'+
       '<button class="quick" data-act="nav-tasks">✅<span>'+esc(t("tasksTitle"))+'</span></button>'+
       '<button class="quick" data-act="nav-breathe">🫧<span>'+esc(t("breathTitle"))+'</span></button>'+
+      '<button class="quick" data-act="nav-playroom">🎪<span>'+esc(t("playTitle"))+'</span></button>'+
+      '<button class="quick" data-act="nav-house">🏠<span>'+esc(t("houseTitle"))+'</span></button>'+
     '</div>'+
     homeBadgeShelf()+
     '<div class="quests" id="questStrip">'+questsHtml()+'</div>'+
@@ -6122,6 +6227,552 @@ ACTIONS["rec-stop"]=function(){ recStop(); };
 ACTIONS["rec-play"]=function(el,val){ recPlay(val); };
 ACTIONS["rec-dl"]=function(el,val){ recDownload(val); };
 ACTIONS["rec-zip"]=function(){ recZip(); };
+/* ============================================================
+   26. MOSHA PLAY ROOM: house, pals, mosaic, clay, puppet,
+       photo booth, music maker, sound painting, cut & paste
+   ============================================================ */
+
+/* ---------- six pals, drawn in code ---------- */
+const PALS=[
+  {id:"mosha", n:{ar:"موشا",en:"Mosha"}, fur:"#8fe3dd", hair:"#c9b6ff", cloth:"#ffd24a", hat:"#f2921f"},
+  {id:"nour",  n:{ar:"نور",en:"Nour"},   fur:"#ffd9b3", hair:"#3b2418", cloth:"#ff8fb1", hat:"#7fd8d0"},
+  {id:"salem", n:{ar:"سالم",en:"Salem"}, fur:"#c9a27a", hair:"#1f1a17", cloth:"#6fb9ff", hat:"#ffe08a"},
+  {id:"lulu",  n:{ar:"لولو",en:"Lulu"},  fur:"#ffc9d6", hair:"#8b5cf6", cloth:"#a98bff", hat:"#ffd24a"},
+  {id:"omar",  n:{ar:"عمر",en:"Omar"},   fur:"#a8d5a2", hair:"#2b2416", cloth:"#ff7a59", hat:"#8fd3ff"},
+  {id:"hana",  n:{ar:"هنا",en:"Hana"},   fur:"#ffd9a0", hair:"#7a4a21", cloth:"#37c98b", hat:"#ff9ec4"}
+];
+function palSVG(p, size){
+  const s=size||64;
+  return '<svg viewBox="0 0 100 120" width="'+s+'" height="'+Math.round(s*1.2)+'" aria-hidden="true">'+
+    '<ellipse cx="50" cy="112" rx="24" ry="5" fill="rgba(0,0,0,.18)"/>'+
+    '<path d="M50 62c-18 0-30 12-30 28v18h60V90c0-16-12-28-30-28z" fill="'+p.cloth+'"/>'+
+    '<circle cx="50" cy="40" r="26" fill="'+p.fur+'"/>'+
+    '<path d="M24 38c0-18 12-28 26-28s26 10 26 28c-6-10-14-14-26-14s-20 4-26 14z" fill="'+p.hair+'"/>'+
+    '<circle cx="41" cy="42" r="4.2" fill="#2b2416"/><circle cx="59" cy="42" r="4.2" fill="#2b2416"/>'+
+    '<circle cx="42.5" cy="40.5" r="1.4" fill="#fff"/><circle cx="60.5" cy="40.5" r="1.4" fill="#fff"/>'+
+    '<path d="M44 52c3 4 9 4 12 0" stroke="#2b2416" stroke-width="2.6" stroke-linecap="round" fill="none"/>'+
+    '<circle cx="33" cy="48" r="3.4" fill="#ff9ec4" opacity=".55"/><circle cx="67" cy="48" r="3.4" fill="#ff9ec4" opacity=".55"/>'+
+    '<path d="M22 24c2-10 12-14 28-14s26 4 28 14z" fill="'+p.hat+'"/>'+
+    '<rect x="18" y="22" width="64" height="6" rx="3" fill="'+p.hat+'"/>'+
+  '</svg>';
+}
+
+/* ---------- Mosha's house ---------- */
+const HOUSE_ITEMS=[
+  {id:"rug",    e:"🟪", at:[50,78], cost:0,  n:{ar:"سجادة",en:"Rug"}},
+  {id:"plant",  e:"🪴", at:[16,62], cost:4,  n:{ar:"نبتة",en:"Plant"}},
+  {id:"lamp",   e:"💡", at:[84,40], cost:8,  n:{ar:"نور",en:"Lamp"}},
+  {id:"clock",  e:"🕐", at:[50,18], cost:12, n:{ar:"ساعة",en:"Clock"}},
+  {id:"shelf",  e:"📚", at:[84,62], cost:18, n:{ar:"رف كتب",en:"Books"}},
+  {id:"toy",    e:"🧸", at:[16,80], cost:26, n:{ar:"لعبة",en:"Teddy"}},
+  {id:"window", e:"🪟", at:[16,26], cost:34, n:{ar:"شباك",en:"Window"}},
+  {id:"moon",   e:"🌙", at:[84,14], cost:45, n:{ar:"قمر",en:"Moon"}}
+];
+function housePlaced(){ if(!S.house) S.house=[]; return S.house; }
+function viewHouse(){
+  const placed=housePlaced();
+  const items=HOUSE_ITEMS.map(function(it){
+    const owned=(S.stars||0)>=it.cost;
+    const on=placed.indexOf(it.id)>=0;
+    return '<button class="house-item'+(on?" on":"")+(owned?"":" locked")+'" data-act="house-toggle" data-val="'+it.id+'" '+
+      'style="left:'+it.at[0]+'%;top:'+it.at[1]+'%" aria-label="'+esc(wv(it.n))+'">'+
+      (owned?it.e:"🔒")+'</button>';
+  }).join("");
+  const next=HOUSE_ITEMS.filter(function(it){ return (S.stars||0)<it.cost; })[0];
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("houseTitle"))+'</div><div class="s">'+esc(t("houseSub"))+'</div></div>'+
+      '<span class="pill">⭐ '+S.stars+'</span></div>'+
+    '<div class="house">'+
+      '<div class="house-wall"></div><div class="house-floor"></div>'+
+      '<div class="house-mosha">'+palSVG(PALS[0], 112)+'</div>'+
+      items+
+    '</div>'+
+    '<div class="card" style="margin-top:12px;text-align:center">'+
+      '<p class="muted" style="font-size:11.5px">'+(next?esc(t("houseNext"))+" ⭐"+next.cost:esc(t("houseAll")))+'</p>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ---------- mosaic ---------- */
+let mosaicGrid=null;
+function mosaicInit(){
+  if(mosaicGrid) return mosaicGrid;
+  mosaicGrid=[];
+  for(let y=0;y<14;y++){ const row=[]; for(let x=0;x<10;x++){ row.push(""); } mosaicGrid.push(row); }
+  return mosaicGrid;
+}
+function viewMosaic(){
+  const g=mosaicInit();
+  const colors=["#e8503a","#f2822e","#f5c518","#46b96a","#3a7bd5","#8b5cf6","#f472b6","#ffffff"];
+  const cells=[];
+  for(let y=0;y<g.length;y++) for(let x=0;x<g[y].length;x++){
+    cells.push('<button class="mos-cell" data-act="mos-paint" data-val="'+x+':'+y+'" style="background:'+(g[y][x]||"#f2f6fd")+'"></button>');
+  }
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("mosaicTitle"))+'</div><div class="s">'+esc(t("mosaicSub"))+'</div></div></div>'+
+    '<div class="mos-grid">'+cells.join("")+'</div>'+
+    '<div class="mos-palette">'+colors.map(function(c){
+      return '<button class="color-dot'+(mosaicColor===c?" on":"")+'" data-act="mos-color" data-val="'+c+'" style="background:'+c+'"></button>';
+    }).join("")+'</div>'+
+    '<div class="row" style="gap:8px;margin-top:10px">'+
+      '<button class="btn grow" data-act="mos-clear">🗑️ '+esc(t("clear"))+'</button>'+
+      '<button class="btn primary grow" data-act="mos-save">💾 '+esc(t("saveArt"))+'</button>'+
+    '</div>'+
+  '</div>';
+}
+let mosaicColor="#e8503a";
+
+/* ---------- clay ---------- */
+function viewClay(){
+  return '<div class="view art-shell">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("clayTitle"))+'</div><div class="s">'+esc(t("claySub"))+'</div></div></div>'+
+    '<div class="art-canvas-wrap" id="clayWrap"><canvas id="clayCanvas"></canvas></div>'+
+    '<div class="tool-row">'+
+      '<button class="tool on" data-act="clay-tool" data-val="ball">⚪</button>'+
+      '<button class="tool" data-act="clay-tool" data-val="snake">〰️</button>'+
+      '<button class="tool" data-act="clay-tool" data-val="star">⭐</button>'+
+      '<button class="tool" data-act="clay-clear">🗑️</button>'+
+    '</div>'+
+    '<div class="palette-row">'+["#a2703f","#e8503a","#f5c518","#46b96a","#3a7bd5","#8b5cf6","#ff9ec4","#ffffff"].map(function(c){
+      return '<button class="color-dot'+(clayColor===c?" on":"")+'" data-act="clay-color" data-val="'+c+'" style="background:'+c+'"></button>';
+    }).join("")+'</div>'+
+  '</div>';
+}
+let clayColor="#a2703f", clayTool="ball", clayInited=false;
+
+/* ---------- puppet theatre ---------- */
+function viewPuppet(){
+  const lines={
+    ar:["أنا موشا! يلا نلعب","إزيك يا صاحبي!","أنا بحب الحروف","تعالى نقول قصة","برافو عليك!"],
+    en:["I am Mosha!","Let's tell a story","I love letters","Hello friend!","Well done!"]
+  };
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("puppetTitle"))+'</div><div class="s">'+esc(t("puppetSub"))+'</div></div></div>'+
+    '<div class="stage-box" id="puppetStage">'+
+      '<div class="curtain left"></div><div class="curtain right"></div>'+
+      '<div class="puppets">'+PALS.slice(0,3).map(function(p,i){
+        return '<button class="puppet" data-act="puppet-talk" data-val="'+i+'">'+palSVG(p,78)+'</button>';
+      }).join("")+'</div>'+
+      '<div class="puppet-bubble" id="puppetBubble"></div>'+
+    '</div>'+
+    '<div class="row" style="gap:8px;margin-top:12px">'+
+      '<button class="btn grow" data-act="puppet-curtain">🎭 '+esc(t("puppetCurtain"))+'</button>'+
+      '<button class="btn primary grow" data-act="puppet-story">📖 '+esc(t("puppetStory"))+'</button>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ---------- photo booth ---------- */
+function viewBooth(){
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("boothTitle"))+'</div><div class="s">'+esc(t("boothSub"))+'</div></div></div>'+
+    '<div class="booth" id="boothBox">'+
+      '<div class="booth-frame">'+
+        '<div class="booth-pal" id="boothPal">'+palSVG(PALS[0],120)+'</div>'+
+        '<div class="booth-hat" id="boothHat">👑</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="row wrap" style="gap:8px;margin-top:12px">'+
+      ['👑','🎩','🧢','🎀','🕶️'].map(function(h){
+        return '<button class="tool" data-act="booth-hat" data-val="'+h+'">'+h+'</button>';
+      }).join("")+
+    '</div>'+
+    '<div class="row" style="gap:8px;margin-top:10px">'+
+      '<button class="btn grow" data-act="booth-next">🔁 '+esc(t("boothNext"))+'</button>'+
+      '<button class="btn primary grow" data-act="booth-snap">📸 '+esc(t("boothSnap"))+'</button>'+
+    '</div>'+
+  '</div>';
+}
+let boothPalIdx=0, boothHat="👑";
+
+/* ---------- music maker with 5s recording ---------- */
+const PADS=[523.25,587.33,659.25,783.99,392,440,493.88,587.33,329.63,392,440,523.25,261.63,293.66,329.63,392];
+function viewMaker(){
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("makerTitle"))+'</div><div class="s">'+esc(t("makerSub"))+'</div></div></div>'+
+    '<div class="pad-grid">'+PADS.map(function(f,i){
+      return '<button class="pad" data-act="pad-hit" data-val="'+i+'">'+(i+1)+'</button>';
+    }).join("")+'</div>'+
+    '<div class="row" style="gap:8px;margin-top:12px">'+
+      '<button class="btn grow'+(makerRec?" rec":"")+'" data-act="maker-rec">'+(makerRec?"⏹":"⏺")+' '+esc(t("makerRec"))+'</button>'+
+      '<button class="btn primary grow" data-act="maker-play">▶ '+esc(t("makerPlay"))+'</button>'+
+    '</div>'+
+    '<p class="muted center" style="font-size:11px;margin-top:8px">'+esc(t("makerHint"))+'</p>'+
+  '</div>';
+}
+let makerRec=false, makerStart=0, makerNotes=[], makerTimers=[];
+
+/* ---------- sound painting ---------- */
+function viewSoundPaint(){
+  return '<div class="view art-shell">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("soundPaintTitle"))+'</div><div class="s">'+esc(t("soundPaintSub"))+'</div></div></div>'+
+    '<div class="art-canvas-wrap" id="spWrap"><canvas id="spCanvas"></canvas></div>'+
+    '<div class="row" style="gap:8px;margin-top:8px">'+
+      '<button class="btn grow" data-act="sp-start">🎤 '+esc(t("soundPaintStart"))+'</button>'+
+      '<button class="btn primary grow" data-act="sp-save">💾 '+esc(t("saveArt"))+'</button>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ---------- cut & paste ---------- */
+const CUT_SHAPES=["⭐","❤️","🌸","🦋","☁️","🌳","🏠","🚗"];
+function viewCut(){
+  return '<div class="view art-shell">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("cutTitle"))+'</div><div class="s">'+esc(t("cutSub"))+'</div></div></div>'+
+    '<div class="art-canvas-wrap" id="cutWrap"><canvas id="cutCanvas"></canvas></div>'+
+    '<div class="cut-row">'+CUT_SHAPES.map(function(e){
+      return '<button class="tool" data-act="cut-add" data-val="'+e+'">'+e+'</button>';
+    }).join("")+'</div>'+
+    '<div class="row" style="gap:8px;margin-top:8px">'+
+      '<button class="btn grow" data-act="cut-clear">🗑️ '+esc(t("clear"))+'</button>'+
+      '<button class="btn primary grow" data-act="cut-save">💾 '+esc(t("saveArt"))+'</button>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ---------- shared: save a canvas into the gallery ---------- */
+function saveCanvas(c){
+  try{
+    const data=c.toDataURL("image/png");
+    S.drawings.push({id:"d"+Date.now()+rnd(999), data:data, ts:Date.now()});
+    if(S.drawings.length>12) S.drawings=S.drawings.slice(-12);
+    persistNow();
+    SFX.success(); confettiBurst(14);
+    toast(t("artSaved"));
+    checkStickers();
+  }catch(e){ toast(t("artSaved")); }
+}
+
+/* ---------- clay ---------- */
+function clayInit(){
+  const c=$("#clayCanvas");
+  if(!c) return;
+  const W=320,H=420;
+  c.width=W; c.height=H;
+  const ctx=c.getContext("2d");
+  ctx.fillStyle="#f6efe3"; ctx.fillRect(0,0,W,H);
+  ctx.lineCap="round"; ctx.lineJoin="round";
+  if(clayInited) return;
+  clayInited=true;
+  let down=false, last=null;
+  function pos(e){ const r=c.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height}; }
+  function stamp(p){
+    ctx.fillStyle=clayColor; ctx.strokeStyle="rgba(0,0,0,.12)"; ctx.lineWidth=2;
+    if(clayTool==="ball"){ ctx.beginPath(); ctx.arc(p.x,p.y,26,0,Math.PI*2); ctx.fill(); ctx.stroke(); }
+    else if(clayTool==="star"){
+      ctx.beginPath();
+      for(let i=0;i<10;i++){ const r=(i%2? 12:26), a=-Math.PI/2+i*Math.PI/5; const x=p.x+Math.cos(a)*r, y=p.y+Math.sin(a)*r; if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else { ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2); ctx.fill(); }
+  }
+  c.addEventListener("pointerdown", function(e){
+    e.preventDefault(); down=true; last=pos(e); stamp(last);
+    try{ c.setPointerCapture(e.pointerId); }catch(err){}
+    SFX.pop(rnd(5));
+  });
+  c.addEventListener("pointermove", function(e){
+    if(!down) return;
+    const p=pos(e);
+    if(clayTool==="snake"){
+      ctx.strokeStyle=clayColor; ctx.lineWidth=24;
+      ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke();
+    } else { stamp(p); }
+    last=p;
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){ c.addEventListener(ev, function(){ down=false; }); });
+}
+
+/* ---------- mosaic ---------- */
+function mosaicPaint(val){
+  const g=mosaicInit();
+  const parts=String(val).split(":");
+  const x=parseInt(parts[0],10), y=parseInt(parts[1],10);
+  if(!g[y]) return;
+  g[y][x]=mosaicColor;
+  SFX.tick();
+  render();
+}
+function mosaicSave(){
+  const g=mosaicInit();
+  const c=document.createElement("canvas");
+  c.width=320; c.height=448;
+  const ctx=c.getContext("2d");
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,c.width,c.height);
+  const w=c.width/10, h=c.height/14;
+  for(let y=0;y<14;y++) for(let x=0;x<10;x++){
+    if(!g[y][x]) continue;
+    ctx.fillStyle=g[y][x];
+    ctx.fillRect(x*w+1,y*h+1,w-2,h-2);
+  }
+  saveCanvas(c);
+}
+
+/* ---------- puppet theatre ---------- */
+function puppetTalk(i){
+  const lines={
+    ar:["أنا موشا! يلا نلعب","إزيك يا صاحبي!","أنا بحب الحروف أوي","تعالى نقول قصة","برافو عليك!","إحنا أصحاب"],
+    en:["I am Mosha!","Hello friend!","I love letters","Let's tell a story","Well done!","We are friends"]
+  };
+  const arr=(S.lang==="ar"?lines.ar:lines.en);
+  const txt=pick(arr);
+  const b=$("#puppetBubble");
+  if(b){ b.textContent=txt; b.classList.add("show"); }
+  Speech.say(txt);
+  SFX.chime(rnd(5));
+  setTimeout(function(){ if(b) b.classList.remove("show"); }, 2600);
+}
+function puppetStory(){
+  const seq=(S.lang==="ar"
+    ? ["كان في موشا صغير بيحب يلعب","لقي نجمة في السما","قال لها تعالى نلعب","والنجمة ضحكت","وعاشوا مبسوطين"]
+    : ["Once Mosha was playing","He found a star","He asked it to play","The star smiled","And they were happy"]);
+  seq.forEach(function(line,i){
+    setTimeout(function(){
+      const b=$("#puppetBubble");
+      if(b){ b.textContent=line; b.classList.add("show"); }
+      Speech.say(line);
+    }, i*2600);
+  });
+  setTimeout(function(){ const b=$("#puppetBubble"); if(b) b.classList.remove("show"); }, seq.length*2600);
+}
+
+/* ---------- photo booth ---------- */
+function boothInit(){
+  const pal=$("#boothPal");
+  if(pal) pal.innerHTML=palSVG(PALS[boothPalIdx], 120);
+  const hat=$("#boothHat");
+  if(hat) hat.textContent=boothHat;
+}
+function boothSnap(){
+  const c=document.createElement("canvas");
+  c.width=320; c.height=420;
+  const ctx=c.getContext("2d");
+  const grd=ctx.createLinearGradient(0,0,0,420);
+  grd.addColorStop(0,"#dff1ff"); grd.addColorStop(1,"#ffe9c7");
+  ctx.fillStyle=grd; ctx.fillRect(0,0,320,420);
+  const svg=palSVG(PALS[boothPalIdx], 200).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+  const img=new Image();
+  img.onload=function(){
+    ctx.drawImage(img, 60, 90, 200, 240);
+    ctx.font="64px "+FONT_STACK;
+    ctx.textAlign="center";
+    ctx.fillText(boothHat, 160, 90);
+    ctx.font="bold 18px "+FONT_STACK;
+    ctx.fillStyle="#16233a";
+    ctx.fillText(S.lang==="ar"?"عالم موشا":"MOSHA WORLD", 160, 390);
+    saveCanvas(c);
+  };
+  img.onerror=function(){ saveCanvas(c); };
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+/* ---------- music maker ---------- */
+function padHit(i){
+  const f=PADS[i]||440;
+  SFX.note(f, 0.4, 0.2, 0);
+  haptic(6);
+  if(makerRec){ makerNotes.push({i:i, t:Date.now()-makerStart}); }
+}
+function makerToggleRec(){
+  if(!makerRec){
+    makerRec=true; makerStart=Date.now(); makerNotes=[];
+    toast("⏺ 5s");
+    setTimeout(function(){
+      if(!makerRec) return;
+      makerRec=false; render(); toast("✅ "+makerNotes.length);
+    }, 5000);
+  } else { makerRec=false; }
+  render();
+}
+function makerPlay(){
+  makerTimers.forEach(function(t){ clearTimeout(t); });
+  makerTimers=[];
+  if(!makerNotes.length){ toast(t("makerEmpty")); return; }
+  makerNotes.forEach(function(n){
+    makerTimers.push(setTimeout(function(){ SFX.note(PADS[n.i], 0.4, 0.2, 0); }, n.t));
+  });
+}
+
+/* ---------- sound painting ---------- */
+let spStream=null, spRAF=0;
+function spInit(){
+  const c=$("#spCanvas");
+  if(!c) return;
+  c.width=320; c.height=420;
+  const ctx=c.getContext("2d");
+  ctx.fillStyle="#0f1f3d"; ctx.fillRect(0,0,320,420);
+  ctx.lineCap="round";
+  const tap=function(e){
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)*320/r.width, y=(e.clientY-r.top)*420/r.height;
+    const hue=(Date.now()/12)%360;
+    ctx.strokeStyle="hsl("+hue+",85%,62%)";
+    ctx.lineWidth=8+Math.random()*10;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.random()*20-10, y+Math.random()*20-10); ctx.stroke();
+    SFX.tone({freq:300+Math.random()*500, dur:0.15, type:"sine", gain:0.1});
+  };
+  c.addEventListener("pointerdown", tap);
+  c.addEventListener("pointermove", function(e){ if(e.buttons) tap(e); });
+}
+async function spStart(){
+  try{
+    if(!spStream) spStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  }catch(e){ toast(t("recNoMic")); return; }
+  const c=$("#spCanvas"); if(!c) return;
+  const ctx=c.getContext("2d");
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const ac=new AC();
+  const src=ac.createMediaStreamSource(spStream);
+  const an=ac.createAnalyser(); an.fftSize=256;
+  src.connect(an);
+  const data=new Uint8Array(an.frequencyBinCount);
+  let x=10, y=210;
+  const loop=function(){
+    an.getByteFrequencyData(data);
+    let sum=0; for(let i=0;i<data.length;i++) sum+=data[i];
+    const amp=sum/data.length;
+    if(amp>8){
+      const hue=(amp*3)%360;
+      ctx.strokeStyle="hsl("+hue+",90%,65%)";
+      ctx.lineWidth=4+amp/12;
+      const nx=x+8+amp/8, ny=210+Math.sin(x/40)*90+(Math.random()*40-20);
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(nx,ny); ctx.stroke();
+      x=nx; y=ny;
+      if(x>310){ x=10; y=210; }
+    }
+    spRAF=requestAnimationFrame(loop);
+  };
+  loop();
+  toast("🎤");
+}
+
+/* ---------- cut & paste ---------- */
+function cutInit(){
+  const c=$("#cutCanvas");
+  if(!c) return;
+  c.width=320; c.height=420;
+  const ctx=c.getContext("2d");
+  ctx.fillStyle="#fffdf6"; ctx.fillRect(0,0,320,420);
+  ctx.fillStyle="#e8f4ff"; ctx.fillRect(0,300,320,120);
+  c._ctx=ctx;
+}
+function cutAdd(e){
+  const c=$("#cutCanvas"); if(!c||!c._ctx) return;
+  const ctx=c._ctx;
+  ctx.font="52px "+FONT_STACK;
+  ctx.textAlign="center";
+  ctx.fillText(e, 40+Math.random()*240, 60+Math.random()*250);
+  SFX.pop(rnd(6));
+}
+
+/* ---------- views + actions ---------- */
+EXTRA_VIEWS.house=viewHouse;
+EXTRA_VIEWS.pals=function(){
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("palsTitle"))+'</div><div class="s">'+esc(t("palsSub"))+'</div></div></div>'+
+    '<div class="pals-grid">'+PALS.map(function(p){
+      return '<button class="pal-card" data-act="pal-say" data-val="'+p.id+'">'+palSVG(p,64)+'<b>'+esc(wv(p.n))+'</b></button>';
+    }).join("")+'</div>'+
+  '</div>';
+};
+EXTRA_VIEWS.mosaic=viewMosaic;
+EXTRA_VIEWS.clay=viewClay;
+EXTRA_VIEWS.puppet=viewPuppet;
+EXTRA_VIEWS.booth=viewBooth;
+EXTRA_VIEWS.maker=viewMaker;
+EXTRA_VIEWS.soundpaint=viewSoundPaint;
+EXTRA_VIEWS.cut=viewCut;
+
+ACTIONS["nav-house"]=function(){ go("house"); };
+ACTIONS["nav-pals"]=function(){ go("pals"); };
+ACTIONS["nav-mosaic"]=function(){ go("mosaic"); };
+ACTIONS["nav-clay"]=function(){ clayInited=false; go("clay"); };
+ACTIONS["nav-puppet"]=function(){ go("puppet"); };
+ACTIONS["nav-booth"]=function(){ go("booth"); };
+ACTIONS["nav-maker"]=function(){ go("maker"); };
+ACTIONS["nav-soundpaint"]=function(){ go("soundpaint"); };
+ACTIONS["nav-cut"]=function(){ go("cut"); };
+
+ACTIONS["house-toggle"]=function(el,val){
+  const it=HOUSE_ITEMS.filter(function(x){ return x.id===val; })[0];
+  if(!it) return;
+  if((S.stars||0)<it.cost){ SFX.error(); toast(t("houseLocked")+" ⭐"+it.cost); return; }
+  const placed=housePlaced();
+  const i=placed.indexOf(val);
+  if(i>=0) placed.splice(i,1); else placed.push(val);
+  persistNow(); SFX.pop(3); render();
+};
+ACTIONS["pal-say"]=function(el,val){
+  const p=PALS.filter(function(x){ return x.id===val; })[0];
+  if(!p) return;
+  const txt=(S.lang==="ar"?"أنا "+wv(p.n)+"! يلا نلعب مع بعض":"I am "+wv(p.n)+"! Let's play");
+  Speech.say(txt); SFX.chime(rnd(5)); toast(txt);
+};
+ACTIONS["mos-color"]=function(el,val){ mosaicColor=val; render(); };
+ACTIONS["mos-paint"]=function(el,val){ mosaicPaint(val); };
+ACTIONS["mos-clear"]=function(){ mosaicGrid=null; mosaicInit(); render(); };
+ACTIONS["mos-save"]=function(){ mosaicSave(); };
+ACTIONS["clay-tool"]=function(el,val){ clayTool=val; $$('.tool[data-act="clay-tool"]').forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-val")===val); }); };
+ACTIONS["clay-color"]=function(el,val){ clayColor=val; $$('.color-dot[data-act="clay-color"]').forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-val")===val); }); };
+ACTIONS["clay-clear"]=function(){ clayInited=false; render(); setTimeout(clayInit,60); };
+ACTIONS["puppet-talk"]=function(el,val){ puppetTalk(parseInt(val,10)); };
+ACTIONS["puppet-story"]=function(){ puppetStory(); };
+ACTIONS["puppet-curtain"]=function(){ const s=$("#puppetStage"); if(s) s.classList.toggle("closed"); SFX.whoosh(); };
+ACTIONS["booth-hat"]=function(el,val){ boothHat=val; boothInit(); SFX.tap(); };
+ACTIONS["booth-next"]=function(){ boothPalIdx=(boothPalIdx+1)%PALS.length; boothInit(); SFX.chime(2); };
+ACTIONS["booth-snap"]=function(){ boothSnap(); };
+ACTIONS["pad-hit"]=function(el,val){ padHit(parseInt(val,10)); };
+ACTIONS["maker-rec"]=function(){ makerToggleRec(); };
+ACTIONS["maker-play"]=function(){ makerPlay(); };
+ACTIONS["sp-start"]=function(){ spStart(); };
+ACTIONS["sp-save"]=function(){ const c=$("#spCanvas"); if(c) saveCanvas(c); };
+ACTIONS["cut-add"]=function(el,val){ cutAdd(val); };
+ACTIONS["cut-clear"]=function(){ cutInit(); };
+ACTIONS["cut-save"]=function(){ const c=$("#cutCanvas"); if(c) saveCanvas(c); };
+
+/* canvas bootstraps after render */
+const __renderPlay = render;
+render = function(){
+  __renderPlay();
+  setTimeout(function(){
+    if(view.name==="clay") clayInit();
+    if(view.name==="booth") boothInit();
+    if(view.name==="soundpaint") spInit();
+    if(view.name==="cut") cutInit();
+  }, 80);
+};
+
+/* ---------- play room hub ---------- */
+function viewPlayroom(){
+  const tiles=[
+    {a:"nav-house", e:"🏠", k:"houseTitle"},
+    {a:"nav-puppet", e:"🎭", k:"puppetTitle"},
+    {a:"nav-mosaic", e:"🧩", k:"mosaicTitle"},
+    {a:"nav-clay", e:"🟤", k:"clayTitle"},
+    {a:"nav-booth", e:"📸", k:"boothTitle"},
+    {a:"nav-maker", e:"🎛️", k:"makerTitle"},
+    {a:"nav-soundpaint", e:"🎨", k:"soundPaintTitle"},
+    {a:"nav-cut", e:"✂️", k:"cutTitle"},
+    {a:"nav-pals", e:"👧", k:"palsTitle"}
+  ];
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("playTitle"))+'</div><div class="s">'+esc(t("playSub"))+'</div></div></div>'+
+    '<div class="play-grid">'+tiles.map(function(x){
+      return '<button class="play-tile" data-act="'+x.a+'"><span>'+x.e+'</span><b>'+esc(t(x.k))+'</b></button>';
+    }).join("")+'</div>'+
+  '</div>';
+}
+EXTRA_VIEWS.playroom=viewPlayroom;
+ACTIONS["nav-playroom"]=function(){ go("playroom"); };
 
 /* ============================================================
    12. BOOT
