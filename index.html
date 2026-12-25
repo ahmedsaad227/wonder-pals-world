@@ -1188,6 +1188,9 @@ body[data-weather="clouds"] .hero::after{opacity:.7;}
 
 .house-mosha{top:57%;}
 .stage-box .puppets{bottom:4%;}
+
+.acc-in{width:100%;margin-top:6px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:13px;box-sizing:border-box}
+.acc-in::placeholder{color:rgba(255,255,255,.45)}
 </style>
 </head>
 <body>
@@ -1299,8 +1302,9 @@ en:{
   offlineTitle:"Off-screen activities", offlineSub:"Fun things to do away from the screen",
   breathTitle:"Breathe with Mosha", breathIn:"Breathe in", breathOut:"Breathe out", breathHint:"Follow the circle slowly",
   vocabTitle:"Word cards", vocabSub:"Tap to hear the word", vocabTap:"Tap the card to hear it", mathTitle:"Math lab", mathSub:"Count and choose the answer",
-  aboutTitle:"About", aboutSub:"Who made this and what it uses", aboutBody:"Mosha World is a free educational playground for ages 3 to 8. No ads, no tracking, no accounts. Everything runs on the device.",
-  creditsTitle:"Audio credits", ttsCredit:"Praise and instructions are read by the device voice until they are recorded", privacyLine:"No data leaves the device. Progress is stored only in this browser.",
+  aboutTitle:"About", aboutSub:"Who made this and what it uses", aboutBody:"Mosha World is a free educational playground for ages 3 to 8. No ads, no tracking. Everything runs on the device; progress saves online only if a parent adds an account.",
+  accTitle:"My account (optional)", accSub:"Sign in so the children's progress saves online and comes back on any device.", accEmail:"Email", accPass:"Password", accSignIn:"Sign in", accSignUp:"Create account", accOut:"Sign out", accSyncNow:"Sync now", accSignedInAs:"Signed in:", accOff:"Not signed in - progress stays on this device", accSynced:"Progress saved online", accSyncErr:"Sync did not work right now, will retry", accBadPass:"Wrong email or password", accMade:"Account created", accWelcome:"Welcome back", accRestored:"Progress restored from the account", accNeed:"Enter email and password", accExists:"That email already has an account - try signing in", accWeak:"Password too short - 6 characters minimum", accHint:"For parents only. Without it the game works the same and progress stays on the device.",
+  creditsTitle:"Audio credits", ttsCredit:"Praise and instructions are read by the device voice until they are recorded", privacyLine:"Progress is stored in this browser. If a parent signs in, progress syncs to that account only.",
   giftTitle:"Daily gift", giftDone:"Come back tomorrow for a new gift", badgesTitle:"Badges",
   badgesSub:"Collect them all", badgeNew:"New badge!", musicTitle:"Music room",
   musicSub:"Tap the bars and make a tune", musicTune:"Play a song", musicHint:"Tap any bar to hear a note. Ask your child to copy the tune!",
@@ -1413,8 +1417,9 @@ ar:{
   offlineTitle:"أنشطة بره الشاشة", offlineSub:"حاجات حلوة تعملها بعيد عن الموبايل",
   breathTitle:"اتنفس مع موشا", breathIn:"خد نفس", breathOut:"طلّع النفس", breathHint:"امشي ورا الدايرة على مهلك",
   vocabTitle:"بطاقات الكلمات", vocabSub:"دوس تسمع الكلمة", vocabTap:"دوس على الكارت تسمعها", mathTitle:"مختبر الحساب", mathSub:"عدّ واختار الإجابة",
-  aboutTitle:"عن اللعبة", aboutSub:"مين عملها وبتستخدم إيه", aboutBody:"عالم موشا لعبة تعليمية مجانية للأطفال من ٣ لـ٨ سنين. مفيش إعلانات ولا تتبع ولا حسابات. كل حاجة بتشتغل على الجهاز نفسه.",
-  creditsTitle:"كريدت الأصوات", ttsCredit:"التشجيع والتعليمات بصوت الجهاز لحد ما تتسجل", privacyLine:"مفيش أي بيانات بتطلع من الجهاز. التقدم محفوظ في المتصفح ده بس.",
+  aboutTitle:"عن اللعبة", aboutSub:"مين عملها وبتستخدم إيه", aboutBody:"عالم موشا لعبة تعليمية مجانية للأطفال من ٣ لـ٨ سنين. مفيش إعلانات ولا تتبع. كل حاجة بتشتغل على الجهاز، والتقدم بيتحفظ على النت بس لو ولي الأمر عمل حساب.",
+  accTitle:"حسابي (اختياري)", accSub:"اعمل حساب عشان تقدم الأطفال يتحفظ على النت ويرجع تاني على أي جهاز.", accEmail:"الإيميل", accPass:"الباسورد", accSignIn:"دخول", accSignUp:"حساب جديد", accOut:"خروج", accSyncNow:"زامن دلوقتي", accSignedInAs:"مسجّل دخول:", accOff:"مش مسجّل — التقدم على الجهاز بس", accSynced:"التقدم محفوظ على النت", accSyncErr:"المزامنة مش شغالة دلوقتي، هنحاول تاني", accBadPass:"الإيميل أو الباسورد غلط", accMade:"الحساب اتعمل", accWelcome:"أهلاً بيك تاني", accRestored:"التقدم رجع من الحساب", accNeed:"اكتب الإيميل والباسورد", accExists:"الإيميل ده معموله حساب قبل كده — جرّب دخول", accWeak:"الباسورد قصير — ٦ حروف على الأقل", accHint:"الحساب للكبار بس. من غيره اللعبة شغالة عادي والتقدم محفوظ على الجهاز.",
+  creditsTitle:"كريدت الأصوات", ttsCredit:"التشجيع والتعليمات بصوت الجهاز لحد ما تتسجل", privacyLine:"التقدم محفوظ في المتصفح ده. لو ولي الأمر سجّل دخول، التقدم بيتزامن على الحساب ده بس.",
   giftTitle:"هدية اليوم", giftDone:"ارجع بكره وخد هدية جديدة", badgesTitle:"الشارات",
   badgesSub:"اجمعهم كلهم", badgeNew:"شارة جديدة!", musicTitle:"غرفة الموسيقى",
   musicSub:"دوس على الأزرار واعمل لحن", musicTune:"اعزف أغنية", musicHint:"دوس على أي زرار تسمع نغمة. خلي طفلك يقلد اللحن!",
@@ -1527,8 +1532,9 @@ es:{
   offlineTitle:"Actividades sin pantalla", offlineSub:"Cosas divertidas lejos de la pantalla",
   breathTitle:"Respira con Mosha", breathIn:"Inspira", breathOut:"Espira", breathHint:"Sigue el círculo despacio",
   vocabTitle:"Tarjetas de palabras", vocabSub:"Toca para oír la palabra", vocabTap:"Toca la tarjeta para oírla", mathTitle:"Laboratorio de mates", mathSub:"Cuenta y elige la respuesta",
-  aboutTitle:"Acerca de", aboutSub:"Quién lo hizo y qué usa", aboutBody:"Mosha World es un patio educativo gratis para niños de 3 a 8 años. Sin anuncios, sin rastreo, sin cuentas.",
-  creditsTitle:"Créditos de audio", ttsCredit:"Los ánimos y las instrucciones los lee la voz del dispositivo hasta grabarlos", privacyLine:"Ningún dato sale del dispositivo. El progreso se guarda solo en este navegador.",
+  aboutTitle:"Acerca de", aboutSub:"Quién lo hizo y qué usa", aboutBody:"Mosha World es un patio educativo gratis para niños de 3 a 8 años. Sin anuncios, sin rastreo. Todo corre en el dispositivo; el progreso se guarda en línea solo si un adulto crea una cuenta.",
+  accTitle:"Mi cuenta (opcional)", accSub:"Inicia sesión para que el progreso de los niños se guarde en línea y vuelva en cualquier dispositivo.", accEmail:"Correo", accPass:"Contraseña", accSignIn:"Entrar", accSignUp:"Crear cuenta", accOut:"Salir", accSyncNow:"Sincronizar", accSignedInAs:"Sesión:", accOff:"Sin sesión: el progreso queda en este dispositivo", accSynced:"Progreso guardado en línea", accSyncErr:"La sincronización falló, se reintentará", accBadPass:"Correo o contraseña incorrectos", accMade:"Cuenta creada", accWelcome:"Bienvenido de nuevo", accRestored:"Progreso restaurado de la cuenta", accNeed:"Escribe correo y contraseña", accExists:"Ese correo ya tiene cuenta: prueba entrar", accWeak:"Contraseña corta: mínimo 6 caracteres", accHint:"Solo para adultos. Sin cuenta el juego funciona igual y el progreso queda en el dispositivo.",
+  creditsTitle:"Créditos de audio", ttsCredit:"Los ánimos y las instrucciones los lee la voz del dispositivo hasta grabarlos", privacyLine:"El progreso se guarda en este navegador. Si un adulto inicia sesión, el progreso se sincroniza solo con esa cuenta.",
   giftTitle:"Regalo diario", giftDone:"Vuelve mañana por otro regalo", badgesTitle:"Insignias",
   badgesSub:"Consíguelas todas", badgeNew:"¡Nueva insignia!", musicTitle:"Sala de música",
   musicSub:"Toca las barras y crea una melodía", musicTune:"Tocar una canción", musicHint:"Toca cualquier barra para oír una nota. ¡Pídele a tu hijo que la copie!",
@@ -1641,8 +1647,9 @@ fr:{
   offlineTitle:"Activités hors écran", offlineSub:"Des choses amusantes loin de l'écran",
   breathTitle:"Respire avec Mosha", breathIn:"Inspire", breathOut:"Expire", breathHint:"Suis le cercle doucement",
   vocabTitle:"Cartes de mots", vocabSub:"Tape pour entendre le mot", vocabTap:"Tape la carte pour l'entendre", mathTitle:"Labo de maths", mathSub:"Compte et choisis la réponse",
-  aboutTitle:"À propos", aboutSub:"Qui l'a fait et ce qu'il utilise", aboutBody:"Mosha World est un terrain de jeu éducatif gratuit pour les 3 à 8 ans. Sans pub, sans suivi, sans compte.",
-  creditsTitle:"Crédits audio", ttsCredit:"Les encouragements et consignes sont lus par la voix de l'appareil jusqu'à leur enregistrement", privacyLine:"Aucune donnée ne quitte l'appareil. La progression reste dans ce navigateur.",
+  aboutTitle:"À propos", aboutSub:"Qui l'a fait et ce qu'il utilise", aboutBody:"Mosha World est un terrain de jeu éducatif gratuit pour les 3 à 8 ans. Sans pub, sans suivi. Tout tourne sur l'appareil ; la progression n'est enregistrée en ligne que si un adulte crée un compte.",
+  accTitle:"Mon compte (facultatif)", accSub:"Connecte-toi pour que la progression des enfants soit enregistrée en ligne et revienne sur tout appareil.", accEmail:"E-mail", accPass:"Mot de passe", accSignIn:"Se connecter", accSignUp:"Créer un compte", accOut:"Se déconnecter", accSyncNow:"Synchroniser", accSignedInAs:"Connecté :", accOff:"Non connecté - la progression reste sur cet appareil", accSynced:"Progression enregistrée en ligne", accSyncErr:"La synchronisation a échoué, nouvel essai prévu", accBadPass:"E-mail ou mot de passe incorrect", accMade:"Compte créé", accWelcome:"Content de te revoir", accRestored:"Progression restaurée depuis le compte", accNeed:"Saisis l'e-mail et le mot de passe", accExists:"Cet e-mail a déjà un compte - essaie de te connecter", accWeak:"Mot de passe trop court - 6 caractères minimum", accHint:"Réservé aux adultes. Sans compte, le jeu marche pareil et la progression reste sur l'appareil.",
+  creditsTitle:"Crédits audio", ttsCredit:"Les encouragements et consignes sont lus par la voix de l'appareil jusqu'à leur enregistrement", privacyLine:"La progression reste dans ce navigateur. Si un adulte se connecte, elle se synchronise uniquement avec ce compte.",
   giftTitle:"Cadeau du jour", giftDone:"Reviens demain pour un nouveau cadeau", badgesTitle:"Badges",
   badgesSub:"Collectionne-les tous", badgeNew:"Nouveau badge !", musicTitle:"Salle de musique",
   musicSub:"Tape les barres et crée une mélodie", musicTune:"Jouer une chanson", musicHint:"Tape une barre pour entendre une note. Demande à ton enfant de la copier !",
@@ -1983,6 +1990,7 @@ let saveTimer=null;
 function persist(){
   clearTimeout(saveTimer);
   saveTimer = setTimeout(function(){
+    if(typeof schedulePush==="function") schedulePush();
     try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }
     catch(e){
       /* storage full: drop the oldest drawings first */
@@ -2806,6 +2814,8 @@ function dashboardHtml(){
       '</div>'+
     '</div>'+
 
+    accountCardHtml()+
+
     '<div class="card">'+
       '<div class="row between" style="margin-bottom:6px"><b style="font-size:13px">'+esc(t("perModule"))+'</b><span class="pill">'+S.drawings.length+' 🖼️</span></div>'+
       modStats+
@@ -2983,6 +2993,10 @@ const ACTIONS = {
   "close-modal": function(){ closeModal(); },
   "open-module": function(el,val){ go("levels",{id:val}); },
   "lock-parent": function(){ parentUnlocked=false; render(); },
+  "acc-in": function(){ accDo("in", (document.getElementById("accEmail")||{}).value||"", (document.getElementById("accPass")||{}).value||""); },
+  "acc-up": function(){ accDo("up", (document.getElementById("accEmail")||{}).value||"", (document.getElementById("accPass")||{}).value||""); },
+  "acc-out": function(){ accDo("out"); },
+  "acc-sync": function(){ accDo("sync"); },
   "toggle": function(el,val){
     S.settings[val] = !S.settings[val];
     if(val==="sound"){ if(!S.settings.sound){ SFX.ambientOff(); } else { SFX.ensure(); SFX.chime(1); } }
@@ -6775,6 +6789,221 @@ function viewPlayroom(){
 }
 EXTRA_VIEWS.playroom=viewPlayroom;
 ACTIONS["nav-playroom"]=function(){ go("playroom"); };
+/* ============================================================
+   15. CLOUD ACCOUNT (optional, parent-only) — Firebase REST
+   No SDK, no CDN: plain fetch to the Firebase REST endpoints.
+   ============================================================ */
+const FB = {
+  apiKey: "AIzaSyBqOeg6lFcwf10VCFVxYNHoTzPZqj6a2Sk",
+  authDomain: "mosha-world.firebaseapp.com",
+  projectId: "mosha-world",
+  appId: "1:444585876135:web:f28da2fd610c80dc631982"
+};
+const SYNC_KEY = "wonderpals.sync.v1";
+let accBusy = false, accMsg = "";
+
+function syncMeta(){
+  try{ return JSON.parse(localStorage.getItem(SYNC_KEY)||"{}")||{}; }catch(e){ return {}; }
+}
+function setSyncMeta(m){
+  try{ localStorage.setItem(SYNC_KEY, JSON.stringify(m)); }catch(e){}
+}
+function accSignedIn(){ const m=syncMeta(); return !!(m.uid && m.refresh); }
+function accEmail(){ return syncMeta().email||""; }
+
+async function fbAuth(path, body){
+  const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:"+path+"?key="+FB.apiKey, {
+    method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)
+  });
+  const j = await r.json().catch(function(){ return {}; });
+  if(!r.ok){
+    const code = (j.error && j.error.message) || ("HTTP "+r.status);
+    throw new Error(code);
+  }
+  return j;
+}
+function fbSaveSession(j){
+  const m = syncMeta();
+  m.uid = j.localId; m.email = j.email; m.token = j.idToken; m.refresh = j.refreshToken;
+  m.exp = Date.now() + (parseInt(j.expiresIn||"3600",10) - 60) * 1000;
+  setSyncMeta(m);
+}
+async function fbSignIn(email, pass){
+  fbSaveSession(await fbAuth("signInWithPassword", {email:email, password:pass, returnSecureToken:true}));
+}
+async function fbSignUp(email, pass){
+  fbSaveSession(await fbAuth("signUp", {email:email, password:pass, returnSecureToken:true}));
+}
+async function fbEnsure(){
+  const m = syncMeta();
+  if(!m.refresh) return false;
+  if(m.token && m.exp && Date.now() < m.exp) return true;
+  try{
+    const r = await fetch("https://securetoken.googleapis.com/v1/token?key="+FB.apiKey, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({grant_type:"refresh_token", refresh_token:m.refresh})
+    });
+    if(!r.ok) return false;
+    const j = await r.json();
+    m.token = j.id_token; m.refresh = j.refresh_token || m.refresh; m.uid = j.user_id || m.uid;
+    m.exp = Date.now() + (parseInt(j.expires_in||"3600",10) - 60) * 1000;
+    setSyncMeta(m);
+    return true;
+  }catch(e){ return false; }
+}
+function fsUrl(path){
+  return "https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents/"+path;
+}
+async function fsGet(path){
+  const m = syncMeta();
+  const r = await fetch(fsUrl(path), {headers:{Authorization:"Bearer "+m.token}});
+  if(r.status === 404) return null;
+  if(!r.ok) throw new Error("fs "+r.status);
+  return r.json();
+}
+async function fsPatch(path, fields){
+  const m = syncMeta();
+  const r = await fetch(fsUrl(path), {
+    method:"PATCH",
+    headers:{Authorization:"Bearer "+m.token, "Content-Type":"application/json"},
+    body:JSON.stringify({fields:fields})
+  });
+  if(!r.ok) throw new Error("fs "+r.status);
+  return r.json();
+}
+function profileStoreKey(i){ return i===1 ? LS_KEY : profileKey(i); }
+function readProfileRaw(i){
+  try{ return localStorage.getItem(profileStoreKey(i)) || ""; }catch(e){ return ""; }
+}
+function writeProfileRaw(i, raw){
+  try{ localStorage.setItem(profileStoreKey(i), raw); }catch(e){}
+}
+
+/* push the active profile to the account */
+async function cloudPush(){
+  if(!accSignedIn()) return false;
+  if(!await fbEnsure()) return false;
+  persistNow();
+  const raw = readProfileRaw(S.profile);
+  if(!raw) return false;
+  const m = syncMeta();
+  const stamp = Date.now();
+  await fsPatch("users/"+m.uid+"/profiles/"+S.profile, {
+    json:{stringValue: raw},
+    updatedAt:{integerValue: String(stamp)},
+    profile:{integerValue: String(S.profile)}
+  });
+  m.stamps = m.stamps || {};
+  m.stamps[S.profile] = stamp;
+  m.lastPush = stamp;
+  setSyncMeta(m);
+  return true;
+}
+
+/* pull every profile that is newer in the account */
+async function cloudPull(){
+  if(!accSignedIn()) return {pulled:0};
+  if(!await fbEnsure()) return {pulled:0};
+  const m = syncMeta();
+  m.stamps = m.stamps || {};
+  let pulled = 0;
+  for(let i=1;i<=3;i++){
+    let doc=null;
+    try{ doc = await fsGet("users/"+m.uid+"/profiles/"+i); }catch(e){ continue; }
+    if(!doc || !doc.fields) continue;
+    const remoteRaw = doc.fields.json && doc.fields.json.stringValue;
+    const remoteAt = parseInt((doc.fields.updatedAt && doc.fields.updatedAt.integerValue) || "0", 10);
+    if(!remoteRaw) continue;
+    if(remoteAt > (m.stamps[i]||0)){
+      writeProfileRaw(i, remoteRaw);
+      m.stamps[i] = remoteAt;
+      pulled++;
+    }
+  }
+  setSyncMeta(m);
+  if(pulled){
+    loadState();
+    render();
+  }
+  return {pulled:pulled};
+}
+
+/* debounced background push after every save */
+let pushTimer = null;
+function schedulePush(){
+  if(!accSignedIn()) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(function(){
+    cloudPush().then(function(ok){
+      if(ok){ accMsg = t("accSynced"); }
+      const el = document.getElementById("accStatus");
+      if(el) el.textContent = accMsg || (accSignedIn()? t("accSignedInAs")+" "+accEmail() : t("accOff"));
+    }).catch(function(){});
+  }, 4000);
+}
+
+async function accDo(kind, email, pass){
+  if(accBusy) return;
+  accBusy = true;
+  accMsg = "";
+  try{
+    if(kind === "in" || kind === "up"){
+      if(!email || !pass){ accMsg = t("accNeed"); }
+      else {
+        if(kind === "in") await fbSignIn(email, pass); else await fbSignUp(email, pass);
+        const r = await cloudPull();
+        if(!r.pulled) await cloudPush();
+        accMsg = (kind === "up" ? t("accMade") : t("accWelcome")) + (r.pulled ? " · "+t("accRestored") : "");
+      }
+    } else if(kind === "out"){
+      const m = syncMeta(); m.uid=""; m.token=""; m.refresh=""; m.email=""; m.exp=0; setSyncMeta(m);
+      accMsg = t("accOff");
+    } else if(kind === "sync"){
+      const p = await cloudPush();
+      const r = await cloudPull();
+      accMsg = p ? t("accSynced") : (r.pulled ? t("accRestored") : t("accSyncErr"));
+    }
+  }catch(e){
+    const code = String(e && e.message || "");
+    accMsg = /INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/i.test(code) ? t("accBadPass")
+           : /EMAIL_EXISTS/i.test(code) ? t("accExists")
+           : /WEAK_PASSWORD/i.test(code) ? t("accWeak")
+           : t("accSyncErr") + " (" + code.replace(/^[A-Z_]+:\s*/,"").slice(0,40) + ")";
+  }
+  accBusy = false;
+  render();
+  const el = document.getElementById("accStatus");
+  if(el) el.textContent = accMsg;
+}
+
+function accountCardHtml(){
+  const on = accSignedIn();
+  if(!on){
+    return '<div class="card">'+
+      '<b style="font-size:13px;display:block;margin-bottom:6px">'+esc(t("accTitle"))+'</b>'+
+      '<p class="muted" style="font-size:11px;margin:0 0 8px">'+esc(t("accSub"))+'</p>'+
+      '<input class="acc-in" id="accEmail" type="email" inputmode="email" autocomplete="off" placeholder="'+esc(t("accEmail"))+'">'+
+      '<input class="acc-in" id="accPass" type="password" autocomplete="off" placeholder="'+esc(t("accPass"))+'">'+
+      '<div class="row" style="gap:8px;margin-top:8px">'+
+        '<button class="btn primary grow" data-act="acc-in">'+esc(t("accSignIn"))+'</button>'+
+        '<button class="btn grow" data-act="acc-up">'+esc(t("accSignUp"))+'</button>'+
+      '</div>'+
+      '<p class="muted" style="font-size:11px;margin:8px 0 0" id="accStatus">'+esc(accMsg || t("accOff"))+'</p>'+
+      '<p class="muted" style="font-size:10px;margin:4px 0 0">'+esc(t("accHint"))+'</p>'+
+    '</div>';
+  }
+  return '<div class="card">'+
+    '<div class="row between" style="align-items:center">'+
+      '<div><b style="font-size:13px">'+esc(t("accTitle"))+'</b>'+
+      '<div class="muted" style="font-size:11px">'+esc(t("accSignedInAs"))+' '+esc(accEmail())+'</div></div>'+
+      '<button class="btn" data-act="acc-out" style="padding:6px 10px;font-size:11px">'+esc(t("accOut"))+'</button>'+
+    '</div>'+
+    '<div class="row" style="gap:8px;margin-top:8px">'+
+      '<button class="btn primary grow" data-act="acc-sync">🔄 '+esc(t("accSyncNow"))+'</button>'+
+    '</div>'+
+    '<p class="muted" style="font-size:11px;margin:8px 0 0" id="accStatus">'+esc(accMsg || t("accSynced"))+'</p>'+
+  '</div>';
+}
 
 /* ============================================================
    12. BOOT
