@@ -1417,6 +1417,14 @@
    "file": "audio/human/ar-word-kalb.mp3",
    "recorded": true,
    "source": "shtooka"
+  },
+  {
+   "id": "ar-letter-14-sad",
+   "lang": "ar",
+   "text": "ص",
+   "file": "audio/human/ar-letter-14-sad.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
   }
  ],
  "credits": [
