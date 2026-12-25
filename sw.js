@@ -1,5 +1,5 @@
 /* Mosha World offline cache: the whole game runs from the device */
-const CACHE = "mosha-world-v1";
+const CACHE = "mosha-world-v2";
 const CORE = [
   "./", "index.html", "manifest.webmanifest",
   "icon-192.png", "icon-256.png", "icon-512.png",
