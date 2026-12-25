@@ -929,6 +929,514 @@
    "text": "Tape une barre pour entendre une note. Demande à ton enfant de la copier !",
    "file": "audio/fr-29-musichint.mp3",
    "recorded": false
+  },
+  {
+   "id": "ar-letter-01-alif",
+   "lang": "ar",
+   "text": "أ",
+   "file": "audio/human/ar-letter-01-alif.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-02-ba",
+   "lang": "ar",
+   "text": "ب",
+   "file": "audio/human/ar-letter-02-ba.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-03-ta",
+   "lang": "ar",
+   "text": "ت",
+   "file": "audio/human/ar-letter-03-ta.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-04-tha",
+   "lang": "ar",
+   "text": "ث",
+   "file": "audio/human/ar-letter-04-tha.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-05-jeem",
+   "lang": "ar",
+   "text": "ج",
+   "file": "audio/human/ar-letter-05-jeem.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-06-hha",
+   "lang": "ar",
+   "text": "ح",
+   "file": "audio/human/ar-letter-06-hha.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-07-kha",
+   "lang": "ar",
+   "text": "خ",
+   "file": "audio/human/ar-letter-07-kha.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-08-dal",
+   "lang": "ar",
+   "text": "د",
+   "file": "audio/human/ar-letter-08-dal.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-09-zal",
+   "lang": "ar",
+   "text": "ذ",
+   "file": "audio/human/ar-letter-09-zal.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-10-ra",
+   "lang": "ar",
+   "text": "ر",
+   "file": "audio/human/ar-letter-10-ra.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-11-zai",
+   "lang": "ar",
+   "text": "ز",
+   "file": "audio/human/ar-letter-11-zai.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-12-seen",
+   "lang": "ar",
+   "text": "س",
+   "file": "audio/human/ar-letter-12-seen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-13-sheen",
+   "lang": "ar",
+   "text": "ش",
+   "file": "audio/human/ar-letter-13-sheen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-15-dad",
+   "lang": "ar",
+   "text": "ض",
+   "file": "audio/human/ar-letter-15-dad.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-16-tah",
+   "lang": "ar",
+   "text": "ط",
+   "file": "audio/human/ar-letter-16-tah.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-17-zah",
+   "lang": "ar",
+   "text": "ظ",
+   "file": "audio/human/ar-letter-17-zah.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-18-ayn",
+   "lang": "ar",
+   "text": "ع",
+   "file": "audio/human/ar-letter-18-ayn.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-19-gheen",
+   "lang": "ar",
+   "text": "غ",
+   "file": "audio/human/ar-letter-19-gheen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-20-fa",
+   "lang": "ar",
+   "text": "ف",
+   "file": "audio/human/ar-letter-20-fa.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-21-qaf",
+   "lang": "ar",
+   "text": "ق",
+   "file": "audio/human/ar-letter-21-qaf.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-22-kaf",
+   "lang": "ar",
+   "text": "ك",
+   "file": "audio/human/ar-letter-22-kaf.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-23-lam",
+   "lang": "ar",
+   "text": "ل",
+   "file": "audio/human/ar-letter-23-lam.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-24-meem",
+   "lang": "ar",
+   "text": "م",
+   "file": "audio/human/ar-letter-24-meem.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-25-noon",
+   "lang": "ar",
+   "text": "ن",
+   "file": "audio/human/ar-letter-25-noon.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-26-ha",
+   "lang": "ar",
+   "text": "ه",
+   "file": "audio/human/ar-letter-26-ha.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-27-wow",
+   "lang": "ar",
+   "text": "و",
+   "file": "audio/human/ar-letter-27-wow.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-letter-28-ya",
+   "lang": "ar",
+   "text": "ي",
+   "file": "audio/human/ar-letter-28-ya.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-sefer",
+   "lang": "ar",
+   "text": "صفر",
+   "file": "audio/human/ar-num-sefer.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-wahed",
+   "lang": "ar",
+   "text": "واحد",
+   "file": "audio/human/ar-num-wahed.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-ethnen",
+   "lang": "ar",
+   "text": "اثنان",
+   "file": "audio/human/ar-num-ethnen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-thalatha",
+   "lang": "ar",
+   "text": "ثلاثة",
+   "file": "audio/human/ar-num-thalatha.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-arbaa",
+   "lang": "ar",
+   "text": "أربعة",
+   "file": "audio/human/ar-num-arbaa.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-khamsa",
+   "lang": "ar",
+   "text": "خمسة",
+   "file": "audio/human/ar-num-khamsa.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-seta",
+   "lang": "ar",
+   "text": "ستة",
+   "file": "audio/human/ar-num-seta.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-sabaa",
+   "lang": "ar",
+   "text": "سبعة",
+   "file": "audio/human/ar-num-sabaa.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-thamaneya",
+   "lang": "ar",
+   "text": "ثمانية",
+   "file": "audio/human/ar-num-thamaneya.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-tesaa",
+   "lang": "ar",
+   "text": "تسعة",
+   "file": "audio/human/ar-num-tesaa.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-ashara",
+   "lang": "ar",
+   "text": "عشرة",
+   "file": "audio/human/ar-num-ashara.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-eshreen",
+   "lang": "ar",
+   "text": "عشرون",
+   "file": "audio/human/ar-num-eshreen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-thalatheen",
+   "lang": "ar",
+   "text": "ثلاثون",
+   "file": "audio/human/ar-num-thalatheen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-arbaen",
+   "lang": "ar",
+   "text": "أربعون",
+   "file": "audio/human/ar-num-arbaen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-khamseen",
+   "lang": "ar",
+   "text": "خمسون",
+   "file": "audio/human/ar-num-khamseen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-sabeen",
+   "lang": "ar",
+   "text": "ستون",
+   "file": "audio/human/ar-num-sabeen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-teseen",
+   "lang": "ar",
+   "text": "سبعون",
+   "file": "audio/human/ar-num-teseen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-thamaneen",
+   "lang": "ar",
+   "text": "ثمانون",
+   "file": "audio/human/ar-num-thamaneen.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-num-meya",
+   "lang": "ar",
+   "text": "مئة",
+   "file": "audio/human/ar-num-meya.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-color-abyad",
+   "lang": "ar",
+   "text": "أبيض",
+   "file": "audio/human/ar-color-abyad.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-color-ahmar",
+   "lang": "ar",
+   "text": "أحمر",
+   "file": "audio/human/ar-color-ahmar.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-color-akhdar",
+   "lang": "ar",
+   "text": "أخضر",
+   "file": "audio/human/ar-color-akhdar.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-color-asfar",
+   "lang": "ar",
+   "text": "أصفر",
+   "file": "audio/human/ar-color-asfar.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-color-aswad",
+   "lang": "ar",
+   "text": "أسود",
+   "file": "audio/human/ar-color-aswad.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-color-azraq",
+   "lang": "ar",
+   "text": "أزرق",
+   "file": "audio/human/ar-color-azraq.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-color-banafsajy",
+   "lang": "ar",
+   "text": "بنفسجي",
+   "file": "audio/human/ar-color-banafsajy.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-color-bonny",
+   "lang": "ar",
+   "text": "بني",
+   "file": "audio/human/ar-color-bonny.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-color-zahry",
+   "lang": "ar",
+   "text": "زهري",
+   "file": "audio/human/ar-color-zahry.mp3",
+   "recorded": true,
+   "source": "abjad-kids"
+  },
+  {
+   "id": "ar-word-ahmar",
+   "lang": "ar",
+   "text": "أحمر",
+   "file": "audio/human/ar-word-ahmar.mp3",
+   "recorded": true,
+   "source": "shtooka"
+  },
+  {
+   "id": "ar-word-azraq",
+   "lang": "ar",
+   "text": "أزرق",
+   "file": "audio/human/ar-word-azraq.mp3",
+   "recorded": true,
+   "source": "shtooka"
+  },
+  {
+   "id": "ar-word-bortoqal",
+   "lang": "ar",
+   "text": "برتقال",
+   "file": "audio/human/ar-word-bortoqal.mp3",
+   "recorded": true,
+   "source": "shtooka"
+  },
+  {
+   "id": "ar-word-samak",
+   "lang": "ar",
+   "text": "سمك",
+   "file": "audio/human/ar-word-samak.mp3",
+   "recorded": true,
+   "source": "shtooka"
+  },
+  {
+   "id": "ar-word-qitt",
+   "lang": "ar",
+   "text": "قط",
+   "file": "audio/human/ar-word-qitt.mp3",
+   "recorded": true,
+   "source": "shtooka"
+  },
+  {
+   "id": "ar-word-kalb",
+   "lang": "ar",
+   "text": "كلب",
+   "file": "audio/human/ar-word-kalb.mp3",
+   "recorded": true,
+   "source": "shtooka"
+  }
+ ],
+ "credits": [
+  {
+   "source": "Abjad-Kids (Aziz-snoubra)",
+   "license": "MIT",
+   "use": "Arabic letters, numbers and colours, children voices",
+   "url": "https://huggingface.co/datasets/Aziz-snoubra/Abjad-Kids"
+  },
+  {
+   "source": "Zannane Mohamed / Shtooka Project",
+   "license": "CC BY 3.0 US",
+   "use": "Arabic single words (colours, animals, fruit)",
+   "url": "https://commons.wikimedia.org/wiki/Category:Arabic_pronunciation"
+  },
+  {
+   "source": "Speech synthesis (device)",
+   "license": "fallback only",
+   "use": "Lines with no human recording yet",
+   "url": ""
   }
  ]
 }
