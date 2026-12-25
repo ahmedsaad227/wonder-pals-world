@@ -546,7 +546,9 @@ img{max-width:100%;}
   box-shadow:0 3px 8px rgba(0,0,0,.2);padding:0;
 }
 .color-dot.on{outline:3px solid #16233a;outline-offset:1px;}
-.pages-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:0 0 auto;}
+.pages-row{display:flex;gap:8px;flex:0 0 auto;overflow-x:auto;padding:2px;scrollbar-width:none;}
+.pages-row::-webkit-scrollbar{display:none;}
+.page-thumb{flex:0 0 auto;width:52px;height:52px;}
 .page-thumb{
   aspect-ratio:1/1;border-radius:14px;background:var(--card);box-shadow:var(--shadow-1);
   display:grid;place-items:center;font-size:26px;border:3px solid transparent;
@@ -1085,6 +1087,39 @@ body[data-icons="1"] .hub-title .link{display:none;}
 .vocab-card:active{transform:scale(.98);}
 .math-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}
 .mdot{width:18px;height:18px;border-radius:50%;background:linear-gradient(160deg,#ffd24a,#ffab3d);display:block;}
+
+.task-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;}
+.task-row:last-child{border-bottom:0;}
+.task-row .t-ic{font-size:20px;}
+.task-row .t-bar{display:block;height:6px;border-radius:99px;background:#e9eef7;margin-top:5px;overflow:hidden;}
+.task-row .t-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd24a,#37c98b);border-radius:99px;}
+.task-row .t-num{font-weight:900;color:var(--ink-soft);font-size:11px;}
+.task-row.done{opacity:.75;}
+.day-strip{display:flex;gap:6px;justify-content:space-between;}
+.day-dot{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;background:#eef3fb;color:#8ea2bd;font-size:12px;}
+.day-dot.on{background:linear-gradient(160deg,#fff3c4,#ffe08a);color:#7a5200;}
+.day-dot small{font-size:9px;font-weight:800;}
+.off-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.off-card{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:16px;background:var(--card);box-shadow:var(--shadow-1);min-height:96px;}
+.off-card .o-emoji{font-size:26px;}
+.off-card .o-txt{font-size:11.5px;font-weight:800;line-height:1.35;color:var(--ink);}
+.breath-overlay{position:fixed;inset:0;z-index:220;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(circle at 50% 40%,rgba(120,190,240,.35),rgba(8,20,38,.92));color:#fff;transition:opacity .4s ease;}
+.breath-overlay.out{opacity:0;}
+.breath-ring{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 35%,#9fd8ff,#4aa8e0 70%);
+  box-shadow:0 0 0 16px rgba(120,190,240,.18),0 0 0 34px rgba(120,190,240,.1);
+  transition:transform 4s cubic-bezier(.4,0,.5,1);transform:scale(.75);}
+.breath-ring.in{transform:scale(1.12);}
+.breath-ring span{font-size:14px;font-weight:900;color:#062a44;}
+.breath-overlay p{font-size:12px;opacity:.85;font-weight:700;}
+
+body[data-weather="rain"]::before{background-image:radial-gradient(120% 70% at 50% 0%, var(--wt,transparent), transparent 72%),repeating-linear-gradient(100deg,rgba(200,230,255,.07) 0 1px,transparent 1px 9px);}
+body[data-weather="sun"] .brand-mark{box-shadow:0 0 22px rgba(255,210,74,.55);}
+body[data-weather="clouds"] .hero::after{opacity:.7;}
+
+.stage-art .tool{width:40px;height:40px;font-size:16px;border-radius:11px;}
+.stage-art .tool-row{gap:5px;}
 </style>
 </head>
 <body>
@@ -1178,6 +1213,9 @@ en:{
   statStars:"Stars earned", statRounds:"Rounds finished", statStreak:"Day streak", statTime:"Last played",
   resetProgress:"Reset progress only", resetProgressHint:"Stars and stages go back to zero, stickers and drawings stay.",
   combo:"in a row", tryAgain2:"Good try! One more",
+  tasksTitle:"Daily tasks", tasksSub:"Three small goals for today", streakTitle:"Your days",
+  offlineTitle:"Off-screen activities", offlineSub:"Fun things to do away from the screen",
+  breathTitle:"Breathe with Mosha", breathIn:"Breathe in", breathOut:"Breathe out", breathHint:"Follow the circle slowly",
   vocabTitle:"Word cards", vocabSub:"Tap to hear the word", vocabTap:"Tap the card to hear it", mathTitle:"Math lab", mathSub:"Count and choose the answer",
   aboutTitle:"About", aboutSub:"Who made this and what it uses", aboutBody:"Mosha World is a free educational playground for ages 3 to 8. No ads, no tracking, no accounts. Everything runs on the device.",
   creditsTitle:"Audio credits", ttsCredit:"Device speech (temporary fallback)", privacyLine:"No data leaves the device. Progress is stored only in this browser.",
@@ -1275,6 +1313,9 @@ ar:{
   statStars:"النجوم", statRounds:"جولات خلصت", statStreak:"أيام ورا بعض", statTime:"آخر مرة لعب",
   resetProgress:"امسح التقدم بس", resetProgressHint:"النجوم والمراحل ترجع من الأول، والاستيكرات والرسومات تفضل.",
   combo:"على التوالي", tryAgain2:"محاولة حلوة! جرّب تاني",
+  tasksTitle:"مهام اليوم", tasksSub:"تلات أهداف صغيرة النهاردة", streakTitle:"أيامك",
+  offlineTitle:"أنشطة بره الشاشة", offlineSub:"حاجات حلوة تعملها بعيد عن الموبايل",
+  breathTitle:"اتنفس مع موشا", breathIn:"خد نفس", breathOut:"طلّع النفس", breathHint:"امشي ورا الدايرة على مهلك",
   vocabTitle:"بطاقات الكلمات", vocabSub:"دوس تسمع الكلمة", vocabTap:"دوس على الكارت تسمعها", mathTitle:"مختبر الحساب", mathSub:"عدّ واختار الإجابة",
   aboutTitle:"عن اللعبة", aboutSub:"مين عملها وبتستخدم إيه", aboutBody:"عالم موشا لعبة تعليمية مجانية للأطفال من ٣ لـ٨ سنين. مفيش إعلانات ولا تتبع ولا حسابات. كل حاجة بتشتغل على الجهاز نفسه.",
   creditsTitle:"كريدت الأصوات", ttsCredit:"صوت الجهاز (خطة بديلة مؤقتة)", privacyLine:"مفيش أي بيانات بتطلع من الجهاز. التقدم محفوظ في المتصفح ده بس.",
@@ -1372,6 +1413,9 @@ es:{
   statStars:"Estrellas", statRounds:"Rondas terminadas", statStreak:"Días seguidos", statTime:"Última vez",
   resetProgress:"Borrar solo el progreso", resetProgressHint:"Las estrellas y etapas vuelven a cero; pegatinas y dibujos se quedan.",
   combo:"seguidas", tryAgain2:"¡Buen intento! Otra vez",
+  tasksTitle:"Tareas del día", tasksSub:"Tres metas pequeñas para hoy", streakTitle:"Tus días",
+  offlineTitle:"Actividades sin pantalla", offlineSub:"Cosas divertidas lejos de la pantalla",
+  breathTitle:"Respira con Mosha", breathIn:"Inspira", breathOut:"Espira", breathHint:"Sigue el círculo despacio",
   vocabTitle:"Tarjetas de palabras", vocabSub:"Toca para oír la palabra", vocabTap:"Toca la tarjeta para oírla", mathTitle:"Laboratorio de mates", mathSub:"Cuenta y elige la respuesta",
   aboutTitle:"Acerca de", aboutSub:"Quién lo hizo y qué usa", aboutBody:"Mosha World es un patio educativo gratis para niños de 3 a 8 años. Sin anuncios, sin rastreo, sin cuentas.",
   creditsTitle:"Créditos de audio", ttsCredit:"Voz del dispositivo (respaldo temporal)", privacyLine:"Ningún dato sale del dispositivo. El progreso se guarda solo en este navegador.",
@@ -1469,6 +1513,9 @@ fr:{
   statStars:"Étoiles", statRounds:"Manches finies", statStreak:"Jours de suite", statTime:"Dernière partie",
   resetProgress:"Effacer seulement la progression", resetProgressHint:"Les étoiles et étapes reviennent à zéro ; autocollants et dessins restent.",
   combo:"d'affilée", tryAgain2:"Bel essai ! Encore une fois",
+  tasksTitle:"Tâches du jour", tasksSub:"Trois petits buts pour aujourd'hui", streakTitle:"Tes jours",
+  offlineTitle:"Activités hors écran", offlineSub:"Des choses amusantes loin de l'écran",
+  breathTitle:"Respire avec Mosha", breathIn:"Inspire", breathOut:"Expire", breathHint:"Suis le cercle doucement",
   vocabTitle:"Cartes de mots", vocabSub:"Tape pour entendre le mot", vocabTap:"Tape la carte pour l'entendre", mathTitle:"Labo de maths", mathSub:"Compte et choisis la réponse",
   aboutTitle:"À propos", aboutSub:"Qui l'a fait et ce qu'il utilise", aboutBody:"Mosha World est un terrain de jeu éducatif gratuit pour les 3 à 8 ans. Sans pub, sans suivi, sans compte.",
   creditsTitle:"Crédits audio", ttsCredit:"Voix de l'appareil (secours temporaire)", privacyLine:"Aucune donnée ne quitte l'appareil. La progression reste dans ce navigateur.",
@@ -2168,7 +2215,7 @@ function confettiBurst(count){
 }
 function celebrate(emoji, title, sub, onClose, opts){
   opts=opts||{};
-  SFX.fanfare();
+  if(typeof fanfare==="function") fanfare(opts.world?"world":"badge"); else SFX.fanfare();
   confettiBurst(opts.small?16:40);
   const root=$("#modal-root");
   root.innerHTML =
@@ -2501,6 +2548,8 @@ function viewHome(){
     '<div class="quick-row two">'+
       '<button class="quick" data-act="nav-vocab">🗣️<span>'+esc(t("vocabTitle"))+'</span></button>'+
       '<button class="quick" data-act="nav-math">➕<span>'+esc(t("mathTitle"))+'</span></button>'+
+      '<button class="quick" data-act="nav-tasks">✅<span>'+esc(t("tasksTitle"))+'</span></button>'+
+      '<button class="quick" data-act="nav-breathe">🫧<span>'+esc(t("breathTitle"))+'</span></button>'+
     '</div>'+
     homeBadgeShelf()+
     '<div class="quests" id="questStrip">'+questsHtml()+'</div>'+
@@ -4137,6 +4186,128 @@ const PAGES = [
     circ(ctx,138,168,10,"#ffffff"); circ(ctx,182,196,10,"#ffffff"); circ(ctx,160,226,10,"#ffffff");
     ctx.beginPath(); ctx.moveTo(0,400); ctx.quadraticCurveTo(80,376,160,400); ctx.quadraticCurveTo(240,424,320,400); ctx.stroke();
     circ(ctx,58,96,9,"#ffffff"); circ(ctx,268,110,7,"#ffffff");
+  }}  ,{id:"page_star", icon:"⭐", draw:function(ctx){
+    pth(ctx,"M160 60l30 68 74 8-55 50 15 72-64-36-64 36 15-72-55-50 74-8z");
+    circ(ctx,160,170,16,"#ffffff");
+    circ(ctx,60,80,9,"#ffffff"); circ(ctx,262,96,7,"#ffffff"); circ(ctx,44,300,8,"#ffffff"); circ(ctx,280,290,6,"#ffffff");
+  }},
+  {id:"page_house", icon:"🏠", draw:function(ctx){
+    pth(ctx,"M60 190l100-90 100 90v170H60z");
+    pth(ctx,"M150 360v-90h40v90z","#ffffff");
+    pth(ctx,"M92 240h46v46H92z","#ffffff");
+    pth(ctx,"M182 240h46v46h-46z","#ffffff");
+    pth(ctx,"M196 96h26v40h-26z");
+    line(ctx,0,360,320,360);
+    circ(ctx,50,60,11,"#ffffff"); circ(ctx,268,70,8,"#ffffff");
+  }},
+  {id:"page_flower", icon:"🌸", draw:function(ctx){
+    for(let i=0;i<6;i++){ const a=i*Math.PI/3; circ(ctx,160+Math.cos(a)*52,170+Math.sin(a)*52,38,"#ffffff"); }
+    circ(ctx,160,170,30,"#ffe08a");
+    ctx.beginPath(); ctx.moveTo(160,240); ctx.quadraticCurveTo(150,310,160,380); ctx.stroke();
+    pth(ctx,"M160 300c-40 0-58-24-58-24s34-14 58 24z","#ffffff");
+    pth(ctx,"M160 330c40 0 58-24 58-24s-34-14-58 24z","#ffffff");
+    line(ctx,0,380,320,380);
+  }},
+  {id:"page_sun", icon:"☀️", draw:function(ctx){
+    circ(ctx,160,170,62,"#ffffff");
+    for(let i=0;i<12;i++){ const a=i*Math.PI/6; line(ctx,160+Math.cos(a)*82,170+Math.sin(a)*82,160+Math.cos(a)*118,170+Math.sin(a)*118); }
+    circ(ctx,140,158,8,"#2b3a55"); circ(ctx,180,158,8,"#2b3a55");
+    ctx.beginPath(); ctx.arc(160,186,16,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
+    pth(ctx,"M0 400h320v-40c-60-30-120 10-160 10s-100-40-160-10z","#ffffff");
+  }},
+  {id:"page_fish", icon:"🐟", draw:function(ctx){
+    pth(ctx,"M70 200c40-56 120-56 160 0-40 56-120 56-160 0z");
+    pth(ctx,"M230 200l60-42v84z");
+    circ(ctx,110,190,9,"#2b3a55");
+    ctx.beginPath(); ctx.arc(110,214,14,0.2*Math.PI,0.8*Math.PI); ctx.stroke();
+    pth(ctx,"M120 148l14-34 24 26z","#ffffff");
+    circ(ctx,60,300,14,"#ffffff"); circ(ctx,100,330,9,"#ffffff"); circ(ctx,270,320,11,"#ffffff");
+  }},
+  {id:"page_car", icon:"🚗", draw:function(ctx){
+    pth(ctx,"M40 300v-56h36l30-52h108l34 52h32v56z");
+    pth(ctx,"M104 244l20-36h72l22 36z","#ffffff");
+    circ(ctx,100,306,26,"#2b3a55"); circ(ctx,220,306,26,"#2b3a55");
+    circ(ctx,100,306,10,"#ffffff"); circ(ctx,220,306,10,"#ffffff");
+    line(ctx,0,340,320,340);
+    circ(ctx,60,120,12,"#ffffff"); circ(ctx,262,110,9,"#ffffff");
+  }},
+  {id:"page_balloon", icon:"🎈", draw:function(ctx){
+    circ(ctx,160,150,74,"#ffffff");
+    pth(ctx,"M150 224h20l-10 16z","#ffffff");
+    ctx.beginPath(); ctx.moveTo(160,240); ctx.quadraticCurveTo(120,310,170,380); ctx.stroke();
+    pth(ctx,"M160 150c-14-8-24 6-14 18 8 10 14 12 14 12s6-2 14-12c10-12 0-26-14-18z","#ffffff");
+  }},
+  {id:"page_butterfly", icon:"🦋", draw:function(ctx){
+    pth(ctx,"M160 210c-40-70-110-90-110-30 0 46 60 60 110 30z","#ffffff");
+    pth(ctx,"M160 210c40-70 110-90 110-30 0 46-60 60-110 30z","#ffffff");
+    pth(ctx,"M160 220c-30 50-90 60-90 20 0-30 50-40 90-20z","#ffffff");
+    pth(ctx,"M160 220c30 50 90 60 90 20 0-30-50-40-90-20z","#ffffff");
+    pth(ctx,"M152 140h16v140h-16z","#2b3a55");
+    line(ctx,160,140,140,108); line(ctx,160,140,180,108);
+    circ(ctx,138,104,5,"#2b3a55"); circ(ctx,182,104,5,"#2b3a55");
+  }},
+  {id:"page_heart", icon:"❤️", draw:function(ctx){
+    pth(ctx,"M160 360C70 296 40 236 40 190c0-46 40-74 78-60 18 6 32 22 42 40 10-18 24-34 42-40 38-14 78 14 78 60 0 46-30 106-120 170z");
+    circ(ctx,70,70,10,"#ffffff"); circ(ctx,256,80,8,"#ffffff");
+  }},
+  {id:"page_rain", icon:"🌧️", draw:function(ctx){
+    pth(ctx,"M92 210a44 44 0 0 1 44-44 52 52 0 0 1 100 8 40 40 0 0 1 0 80H110a40 40 0 0 1-18-44z","#ffffff");
+    for(let i=0;i<5;i++){ line(ctx,86+i*36,320,76+i*36,368); }
+    circ(ctx,160,60,14,"#ffffff");
+    line(ctx,0,400,320,400);
+  }},
+  {id:"page_boat", icon:"⛵", draw:function(ctx){
+    pth(ctx,"M60 300h200l-30 60H90z");
+    pth(ctx,"M150 60l0 220h-70z","#ffffff");
+    pth(ctx,"M170 90l60 190h-60z","#ffffff");
+    line(ctx,150,60,150,300);
+    ctx.beginPath(); ctx.moveTo(0,360); ctx.quadraticCurveTo(80,336,160,360); ctx.quadraticCurveTo(240,384,320,360); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,392); ctx.quadraticCurveTo(80,368,160,392); ctx.quadraticCurveTo(240,416,320,392); ctx.stroke();
+  }},
+  {id:"page_robot", icon:"🤖", draw:function(ctx){
+    pth(ctx,"M110 130h100v90H110z");
+    pth(ctx,"M60 240h200v110H60z");
+    circ(ctx,138,172,12,"#2b3a55"); circ(ctx,182,172,12,"#2b3a55");
+    line(ctx,132,196,188,196);
+    line(ctx,160,130,160,100); circ(ctx,160,92,12,"#ffe08a");
+    line(ctx,60,270,30,270); line(ctx,260,270,290,270);
+    pth(ctx,"M120 350v40h30v-40z","#ffffff"); pth(ctx,"M170 350v40h30v-40z","#ffffff");
+    circ(ctx,160,290,18,"#ffffff");
+  }},
+  {id:"page_icecream", icon:"🍦", draw:function(ctx){
+    circ(ctx,160,140,60,"#ffffff"); circ(ctx,128,196,50,"#ffffff"); circ(ctx,192,196,50,"#ffffff");
+    pth(ctx,"M110 236h100l-50 140z","#ffffff");
+    line(ctx,124,270,196,270); line(ctx,138,310,182,310);
+    circ(ctx,160,84,12,"#e8503a");
+    circ(ctx,60,60,9,"#ffffff"); circ(ctx,262,70,7,"#ffffff");
+  }},
+  {id:"page_train", icon:"🚂", draw:function(ctx){
+    pth(ctx,"M60 300v-90h120v90z");
+    pth(ctx,"M180 210h80v90h-80z","#ffffff");
+    pth(ctx,"M92 210v-56h56v56z","#ffffff");
+    circ(ctx,90,310,24,"#2b3a55"); circ(ctx,150,310,24,"#2b3a55"); circ(ctx,230,310,24,"#2b3a55");
+    pth(ctx,"M60 170h30v40H60z","#ffffff");
+    line(ctx,0,340,320,340);
+    circ(ctx,262,120,10,"#ffffff");
+  }},
+  {id:"page_duck", icon:"🐥", draw:function(ctx){
+    circ(ctx,140,220,72,"#ffffff");
+    circ(ctx,196,168,44,"#ffffff");
+    pth(ctx,"M232 176l50 14-50 16z","#ffd166");
+    circ(ctx,208,158,8,"#2b3a55");
+    pth(ctx,"M120 232c-30-20-58-6-58 18 0 26 30 30 58 20z","#ffffff");
+    ctx.beginPath(); ctx.moveTo(0,340); ctx.quadraticCurveTo(80,318,160,340); ctx.quadraticCurveTo(240,362,320,340); ctx.stroke();
+  }},
+  {id:"page_rainbow", icon:"🌈", draw:function(ctx){
+    for(let i=0;i<5;i++){
+      ctx.beginPath();
+      ctx.arc(160,320,170-i*26,Math.PI,0);
+      ctx.lineWidth=22; ctx.strokeStyle="#2b3a55"; ctx.stroke();
+    }
+    ctx.lineWidth=3;
+    pth(ctx,"M20 320a44 44 0 0 1 88 0z","#ffffff");
+    pth(ctx,"M212 320a44 44 0 0 1 88 0z","#ffffff");
+    circ(ctx,60,110,11,"#ffffff"); circ(ctx,270,120,8,"#ffffff");
   }}
 ];
 
@@ -4155,9 +4326,11 @@ function renderArt(){
     }).join("")+'</div>'+
     '<div class="art-canvas-wrap" id="artWrap"><canvas id="artCanvas"></canvas></div>'+
     '<div class="tool-row">'+
-      '<button class="tool'+(st.tool==="brush"?" on":"")+'" data-act="art-tool" data-val="brush">🖌️</button>'+
-      '<button class="tool'+(st.tool==="bucket"?" on":"")+'" data-act="art-tool" data-val="bucket">🪣</button>'+
-      '<button class="tool'+(st.tool==="eraser"?" on":"")+'" data-act="art-tool" data-val="eraser">🧽</button>'+
+      '<button class="tool'+(st.tool==="brush"?" on":"")+'" data-act="art-tool" data-val="brush" aria-label="brush">🖌️</button>'+
+      '<button class="tool'+(st.tool==="glow"?" on":"")+'" data-act="art-tool" data-val="glow" aria-label="glow brush">✨</button>'+
+      '<button class="tool'+(st.tool==="crayon"?" on":"")+'" data-act="art-tool" data-val="crayon" aria-label="crayon">🖍️</button>'+
+      '<button class="tool'+(st.tool==="bucket"?" on":"")+'" data-act="art-tool" data-val="bucket" aria-label="bucket">🪣</button>'+
+      '<button class="tool'+(st.tool==="eraser"?" on":"")+'" data-act="art-tool" data-val="eraser" aria-label="eraser">🧽</button>'+
       '<button class="tool'+(st.tool==="sticker"?" on":"")+'" data-act="art-tool" data-val="sticker">'+st.sticker+'</button>'+
       '<button class="tool" data-act="art-undo">↩️</button>'+
       '<button class="tool" data-act="art-redo">↪️</button>'+
@@ -4256,9 +4429,12 @@ function initArtCanvas(){
       return;
     }
     drawing=true; last=p;
-    ctx.strokeStyle = artState.tool==="eraser" ? "#ffffff" : artState.color;
-    ctx.lineWidth = artState.tool==="eraser" ? 26 : 10;
+    applyBrushStyle(ctx);
     ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x+0.1,p.y+0.1); ctx.stroke();
+    if(artState.tool==="glow"){
+      ctx.save(); ctx.globalAlpha=.45; ctx.beginPath(); ctx.arc(p.x,p.y,7,0,Math.PI*2);
+      ctx.fillStyle=artState.color; ctx.fill(); ctx.restore();
+    }
   });
   c.addEventListener("pointermove", function(e){
     if(!drawing) return;
@@ -4271,6 +4447,15 @@ function initArtCanvas(){
   c.addEventListener("pointerup", stop);
   c.addEventListener("pointercancel", stop);
   c.addEventListener("pointerleave", stop);
+}
+function applyBrushStyle(ctx){
+  const st=artState;
+  ctx.shadowBlur = 0; ctx.shadowColor="transparent"; ctx.globalAlpha=1; ctx.lineCap="round"; ctx.lineJoin="round";
+  if(st.tool==="eraser"){ ctx.strokeStyle="#ffffff"; ctx.lineWidth=26; return; }
+  ctx.strokeStyle = st.color;
+  if(st.tool==="glow"){ ctx.lineWidth=14; ctx.shadowBlur=18; ctx.shadowColor=st.color; ctx.globalAlpha=.9; return; }
+  if(st.tool==="crayon"){ ctx.lineWidth=6; ctx.globalAlpha=.75; return; }
+  ctx.lineWidth=10;
 }
 function fitArtCanvas(){
   const wrap=$("#artWrap"), c=$("#artCanvas");
@@ -4506,7 +4691,7 @@ function endLevel(){
   checkStickers();
   const unlockedNew = (idx+1<LEVEL_COUNT) && (prevBest===0) && (stars>0) && levelUnlocked(id, idx+1);
   session = null;
-  SFX.fanfare();
+  fanfare("level");
   confettiBurst(stars>=3?46:26);
   if(stars>=3) setTimeout(function(){ confettiBurst(22); }, 520);
   const nextIdx = idx+1;
@@ -4788,7 +4973,7 @@ function motionAfterRender(){
     st.scrollTop=0;
   }
   Ambient.setWorld(currentModule);
-  buddyShow(view.name==="module" || view.name==="levels");
+  buddyShow((view.name==="module" && currentModule!=="art") || view.name==="levels");
   if(!reduced()) Ambient.start(); else Ambient.stop();
   staggerCards();
   sessionProgress();
@@ -5096,7 +5281,7 @@ endLevel = function(){
     S.badges.push(before);
     persistNow();
     setTimeout(function(){
-      celebrate(WORLD_BADGE[before], t("worldBadge"), t("mod_"+before)+" · 18/18 ⭐", function(){}, {label:t("keepGoing")});
+      celebrate(WORLD_BADGE[before], t("worldBadge"), t("mod_"+before)+" · 18/18 ⭐", function(){}, {label:t("keepGoing"), world:true});
       haptic([30,80,30,80,60]);
     }, 900);
   }
@@ -5421,6 +5606,8 @@ function applyAmbience(){
   const part = (h>=6&&h<17)?"day":(h>=17&&h<20)?"dusk":"night";
   document.body.setAttribute("data-daypart", part);
   document.body.setAttribute("data-season", seasonNow());
+  const season=seasonNow();
+  document.body.setAttribute("data-weather", season==="winter"?"rain":(season==="summer"?"sun":"clouds"));
 }
 
 /* ---------- bilingual + icons-only ---------- */
@@ -5639,6 +5826,128 @@ ACTIONS["vocab-next"]=function(){ vocabStep(1); };
 ACTIONS["vocab-prev"]=function(){ vocabStep(-1); };
 ACTIONS["math-answer"]=function(el,val){ mathAnswer(val); };
 
+/* ---------- daily tasks screen + streak calendar ---------- */
+function viewTasks(){
+  const qs=[
+    {k:"q1", ic:"🎯", txt:t("q1")},
+    {k:"q2", ic:"⭐", txt:t("q2")},
+    {k:"q3", ic:"🖍️", txt:t("q3")}
+  ];
+  const rows=qs.map(function(q){
+    const val=clamp(S.quests[q.k]||0,0,questTarget(q.k));
+    const done=val>=questTarget(q.k);
+    const pct=Math.round(val/questTarget(q.k)*100);
+    return '<div class="task-row'+(done?" done":"")+'">'+
+      '<span class="t-ic">'+(done?"✅":q.ic)+'</span>'+
+      '<span class="grow"><b>'+esc(q.txt)+'</b>'+
+      '<span class="t-bar"><i style="width:'+pct+'%"></i></span></span>'+
+      '<span class="t-num">'+val+'/'+questTarget(q.k)+'</span></div>';
+  }).join("");
+  let days="";
+  for(let i=6;i>=0;i--){
+    const d=new Date(Date.now()-i*86400000);
+    const k=dayKey(d);
+    const rec=(S.days&&S.days[k])||null;
+    const on=!!(rec && (rec.min>0 || rec.stars>0));
+    days+='<div class="day-dot'+(on?" on":"")+'">'+
+      '<span>'+(on?"⭐":"·")+'</span><small>'+k.slice(8)+'</small></div>';
+  }
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("tasksTitle"))+'</div><div class="s">'+esc(t("tasksSub"))+'</div></div>'+
+      '<span class="pill">🔥 '+S.streak.count+'</span></div>'+
+    '<div class="card">'+rows+'</div>'+
+    '<div class="card"><b style="font-size:12.5px;display:block;margin-bottom:8px">'+esc(t("streakTitle"))+'</b>'+
+      '<div class="day-strip">'+days+'</div></div>'+
+    '<div class="card"><button class="btn primary block" data-act="nav-offline">🏠 '+esc(t("offlineTitle"))+'</button></div>'+
+  '</div>';
+}
+
+/* ---------- 15 offline activity cards ---------- */
+const OFFLINE_ACTS=[
+  {e:"🥄", ar:"عدّ ٥ معالق على السفرة", en:"Count 5 spoons on the table"},
+  {e:"👟", ar:"رتّب ٤ جزامات جنب الباب", en:"Line up 4 pairs of shoes"},
+  {e:"🍎", ar:"سمّي ٣ فواكه في المطبخ", en:"Name 3 fruits in the kitchen"},
+  {e:"🪟", ar:"عدّ الشبابيك في أوضتك", en:"Count the windows in your room"},
+  {e:"🧦", ar:"اطبق ٣ أزواج شرابات", en:"Match 3 pairs of socks"},
+  {e:"🌳", ar:"شوف شجرة وعدّ فروعها الكبيرة", en:"Find a tree and count its big branches"},
+  {e:"🎨", ar:"دور على حاجة لونها أزرق", en:"Find something blue"},
+  {e:"🐜", ar:"اتفرج على نملة دقيقة واحدة", en:"Watch an ant for one minute"},
+  {e:"🔢", ar:"عدّ درجات السلم وإنت طالع", en:"Count the stairs as you climb"},
+  {e:"💧", ar:"اشرب كوب مية وعدّ ٥ شفطات", en:"Drink water and count 5 sips"},
+  {e:"🧸", ar:"رتّب ٥ لعب في مكانهم", en:"Put 5 toys back in place"},
+  {e:"🌙", ar:"بص للسما وسمّي حاجة شوفتها", en:"Look at the sky and name one thing"},
+  {e:"🤝", ar:"قول حاجة حلوة لحد في البيت", en:"Say something kind to someone at home"},
+  {e:"🥕", ar:"ساعد في تحضير الأكل", en:"Help prepare the food"},
+  {e:"📚", ar:"اختار كتاب واقرأ أول صفحة", en:"Pick a book and read page one"}
+];
+function viewOffline(){
+  const cards=OFFLINE_ACTS.map(function(a){
+    return '<div class="off-card"><span class="o-emoji">'+a.e+'</span>'+
+      '<span class="o-txt">'+(S.lang==="ar"?a.ar:a.en)+'</span></div>';
+  }).join("");
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("offlineTitle"))+'</div><div class="s">'+esc(t("offlineSub"))+'</div></div></div>'+
+    '<div class="off-grid">'+cards+'</div>'+
+  '</div>';
+}
+
+/* ---------- calm breathing ---------- */
+let breathTimer=0;
+function breathSession(seconds){
+  const box=document.createElement("div");
+  box.className="breath-overlay";
+  box.innerHTML='<div class="breath-ring"><span>'+esc(t("breathIn"))+'</span></div><p>'+esc(t("breathHint"))+'</p>';
+  document.body.appendChild(box);
+  const ring=box.querySelector(".breath-ring");
+  let phase=0;
+  const tick=function(){
+    phase++;
+    ring.classList.toggle("in", phase%2===1);
+    ring.querySelector("span").textContent = phase%2===1 ? t("breathIn") : t("breathOut");
+    if(!reduced()) SFX.note(phase%2===1?392:294, 0.5, 0.12, 0);
+  };
+  tick();
+  breathTimer=setInterval(tick, 4000);
+  setTimeout(function(){ clearInterval(breathTimer); box.classList.add("out"); setTimeout(function(){ box.remove(); }, 400); }, (seconds||8)*1000);
+}
+EXTRA_VIEWS.tasks=viewTasks;
+EXTRA_VIEWS.offline=viewOffline;
+ACTIONS["nav-tasks"]=function(){ go("tasks"); };
+ACTIONS["nav-offline"]=function(){ go("offline"); };
+ACTIONS["nav-breathe"]=function(){ breathSession(8); };
+
+/* ---------- distinct fanfares per achievement ---------- */
+const FANFARES={
+  level:[523.25,659.25,783.99,1046.5],
+  star:[783.99,1046.5],
+  badge:[659.25,880,1108.7],
+  world:[523.25,659.25,783.99,1046.5,1318.5]
+};
+function fanfare(kind){
+  const seq=FANFARES[kind]||FANFARES.level;
+  seq.forEach(function(f,i){ SFX.note(f, 0.55, 0.19, i*0.1); });
+  if(kind==="world") setTimeout(function(){ SFX.note(1567.98,0.9,0.14,0); }, 620);
+}
+
+/* ---------- adaptive background music ---------- */
+const Music={
+  last:Date.now(), timer:0,
+  start:function(){
+    if(this.timer || reduced() || !S.settings.sound) return;
+    this.timer=setInterval(function(){
+      if(document.hidden) return;
+      const idle=Date.now()-Music.last>20000;
+      if(!idle) return;
+      const notes=[261.63,329.63,392,329.63];
+      SFX.tone({freq:notes[rnd(notes.length)],dur:1.6,type:"sine",gain:0.035});
+    }, 7000);
+  },
+  touch:function(){ this.last=Date.now(); }
+};
+["pointerdown","keydown"].forEach(function(ev){ window.addEventListener(ev, function(){ Music.touch(); }, {passive:true}); });
+
 /* ============================================================
    12. BOOT
    ============================================================ */
@@ -5698,7 +6007,7 @@ loadState();
 applyAmbience();
 renderTopbar();
 render();
-setTimeout(function(){ applyVolumes(); if(!reduced()) Ambient.start(); }, 400);
+setTimeout(function(){ applyVolumes(); if(!reduced()) Ambient.start(); if(typeof Music!=="undefined") Music.start(); }, 400);
 /* session play-time reminder */
 let sessionStart = Date.now();
 let timeUpShown = false;
