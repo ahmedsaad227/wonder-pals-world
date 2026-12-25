@@ -1071,6 +1071,20 @@ body[data-icons="1"] .hub-title .link{display:none;}
 .credit-row:last-child{border-bottom:0;}
 .credit-row b{font-weight:800;}
 .credit-row span{font-size:10px;color:var(--ink-soft);background:var(--card-soft);padding:2px 7px;border-radius:99px;}
+
+.quick-row.two{grid-template-columns:repeat(2,1fr);}
+.vocab-card{
+  display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;
+  padding:26px 16px;border-radius:var(--r-lg);
+  background:linear-gradient(150deg,#fff,#f2f7ff);
+  box-shadow:var(--shadow-1);border:1px solid var(--line);
+}
+.vocab-card .v-emoji{font-size:76px;line-height:1;}
+.vocab-card .v-word{font-size:24px;font-weight:900;color:var(--ink);}
+.vocab-card .v-hint{font-size:11px;font-weight:800;color:var(--ink-soft);}
+.vocab-card:active{transform:scale(.98);}
+.math-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}
+.mdot{width:18px;height:18px;border-radius:50%;background:linear-gradient(160deg,#ffd24a,#ffab3d);display:block;}
 </style>
 </head>
 <body>
@@ -1164,6 +1178,7 @@ en:{
   statStars:"Stars earned", statRounds:"Rounds finished", statStreak:"Day streak", statTime:"Last played",
   resetProgress:"Reset progress only", resetProgressHint:"Stars and stages go back to zero, stickers and drawings stay.",
   combo:"in a row", tryAgain2:"Good try! One more",
+  vocabTitle:"Word cards", vocabSub:"Tap to hear the word", vocabTap:"Tap the card to hear it", mathTitle:"Math lab", mathSub:"Count and choose the answer",
   aboutTitle:"About", aboutSub:"Who made this and what it uses", aboutBody:"Mosha World is a free educational playground for ages 3 to 8. No ads, no tracking, no accounts. Everything runs on the device.",
   creditsTitle:"Audio credits", ttsCredit:"Device speech (temporary fallback)", privacyLine:"No data leaves the device. Progress is stored only in this browser.",
   giftTitle:"Daily gift", giftDone:"Come back tomorrow for a new gift", badgesTitle:"Badges",
@@ -1260,6 +1275,7 @@ ar:{
   statStars:"النجوم", statRounds:"جولات خلصت", statStreak:"أيام ورا بعض", statTime:"آخر مرة لعب",
   resetProgress:"امسح التقدم بس", resetProgressHint:"النجوم والمراحل ترجع من الأول، والاستيكرات والرسومات تفضل.",
   combo:"على التوالي", tryAgain2:"محاولة حلوة! جرّب تاني",
+  vocabTitle:"بطاقات الكلمات", vocabSub:"دوس تسمع الكلمة", vocabTap:"دوس على الكارت تسمعها", mathTitle:"مختبر الحساب", mathSub:"عدّ واختار الإجابة",
   aboutTitle:"عن اللعبة", aboutSub:"مين عملها وبتستخدم إيه", aboutBody:"عالم موشا لعبة تعليمية مجانية للأطفال من ٣ لـ٨ سنين. مفيش إعلانات ولا تتبع ولا حسابات. كل حاجة بتشتغل على الجهاز نفسه.",
   creditsTitle:"كريدت الأصوات", ttsCredit:"صوت الجهاز (خطة بديلة مؤقتة)", privacyLine:"مفيش أي بيانات بتطلع من الجهاز. التقدم محفوظ في المتصفح ده بس.",
   giftTitle:"هدية اليوم", giftDone:"ارجع بكره وخد هدية جديدة", badgesTitle:"الشارات",
@@ -1356,6 +1372,7 @@ es:{
   statStars:"Estrellas", statRounds:"Rondas terminadas", statStreak:"Días seguidos", statTime:"Última vez",
   resetProgress:"Borrar solo el progreso", resetProgressHint:"Las estrellas y etapas vuelven a cero; pegatinas y dibujos se quedan.",
   combo:"seguidas", tryAgain2:"¡Buen intento! Otra vez",
+  vocabTitle:"Tarjetas de palabras", vocabSub:"Toca para oír la palabra", vocabTap:"Toca la tarjeta para oírla", mathTitle:"Laboratorio de mates", mathSub:"Cuenta y elige la respuesta",
   aboutTitle:"Acerca de", aboutSub:"Quién lo hizo y qué usa", aboutBody:"Mosha World es un patio educativo gratis para niños de 3 a 8 años. Sin anuncios, sin rastreo, sin cuentas.",
   creditsTitle:"Créditos de audio", ttsCredit:"Voz del dispositivo (respaldo temporal)", privacyLine:"Ningún dato sale del dispositivo. El progreso se guarda solo en este navegador.",
   giftTitle:"Regalo diario", giftDone:"Vuelve mañana por otro regalo", badgesTitle:"Insignias",
@@ -1452,6 +1469,7 @@ fr:{
   statStars:"Étoiles", statRounds:"Manches finies", statStreak:"Jours de suite", statTime:"Dernière partie",
   resetProgress:"Effacer seulement la progression", resetProgressHint:"Les étoiles et étapes reviennent à zéro ; autocollants et dessins restent.",
   combo:"d'affilée", tryAgain2:"Bel essai ! Encore une fois",
+  vocabTitle:"Cartes de mots", vocabSub:"Tape pour entendre le mot", vocabTap:"Tape la carte pour l'entendre", mathTitle:"Labo de maths", mathSub:"Compte et choisis la réponse",
   aboutTitle:"À propos", aboutSub:"Qui l'a fait et ce qu'il utilise", aboutBody:"Mosha World est un terrain de jeu éducatif gratuit pour les 3 à 8 ans. Sans pub, sans suivi, sans compte.",
   creditsTitle:"Crédits audio", ttsCredit:"Voix de l'appareil (secours temporaire)", privacyLine:"Aucune donnée ne quitte l'appareil. La progression reste dans ce navigateur.",
   giftTitle:"Cadeau du jour", giftDone:"Reviens demain pour un nouveau cadeau", badgesTitle:"Badges",
@@ -2479,6 +2497,10 @@ function viewHome(){
       '<button class="quick" data-act="nav-badges">🏅<span>'+esc(t("badgesTitle"))+'</span><b>'+badgeCount()+'</b></button>'+
       '<button class="quick" data-act="nav-music">🎵<span>'+esc(t("musicTitle"))+'</span></button>'+
       '<button class="quick" data-act="free-play">🎲<span>'+esc(t("freePlay"))+'</span></button>'+
+    '</div>'+
+    '<div class="quick-row two">'+
+      '<button class="quick" data-act="nav-vocab">🗣️<span>'+esc(t("vocabTitle"))+'</span></button>'+
+      '<button class="quick" data-act="nav-math">➕<span>'+esc(t("mathTitle"))+'</span></button>'+
     '</div>'+
     homeBadgeShelf()+
     '<div class="quests" id="questStrip">'+questsHtml()+'</div>'+
@@ -5514,6 +5536,8 @@ function viewAbout(){
     '<div class="card"><b style="font-size:13px;display:block;margin-bottom:8px">'+esc(t("creditsTitle"))+'</b>'+
       '<div class="credit-row"><b>Zannane Mohamed / Shtooka Project</b><span>CC BY 3.0 US</span></div>'+
       '<div class="credit-row"><b>Abjad-Kids (Aziz-snoubra)</b><span>MIT</span></div>'+
+      '<div class="credit-row"><b>Baloo Bhaijaan 2 (Ek Type)</b><span>SIL OFL 1.1</span></div>'+
+      '<p class="muted" style="font-size:10px;line-height:1.5;margin:4px 0 8px">Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)</p>'+
       '<div class="credit-row"><b>'+esc(t("ttsCredit"))+'</b><span>fallback</span></div>'+
       '<p class="muted" style="font-size:10.5px;margin-top:8px;line-height:1.5">'+esc(t("privacyLine"))+'</p>'+
     '</div>'+
@@ -5521,6 +5545,99 @@ function viewAbout(){
 }
 EXTRA_VIEWS.about=viewAbout;
 ACTIONS["nav-about"]=function(){ go("about"); };
+
+/* ---------- vocabulary cards (uses the human recordings when present) ---------- */
+function vocabDeck(){
+  const deck=[];
+  ANIMALS.forEach(function(a){ deck.push({e:a.e, w:wv(a.n)}); });
+  COLORS.forEach(function(c){ deck.push({e:c.obj||"🎨", w:wv(c.name)}); });
+  return deck;
+}
+let vocabIdx=0;
+function viewVocab(){
+  const deck=vocabDeck();
+  if(vocabIdx>=deck.length) vocabIdx=0;
+  const c=deck[vocabIdx]||deck[0];
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("vocabTitle"))+'</div><div class="s">'+esc(t("vocabSub"))+'</div></div>'+
+      '<span class="pill">'+(vocabIdx+1)+'/'+deck.length+'</span></div>'+
+    '<button class="vocab-card" data-act="vocab-say">'+
+      '<span class="v-emoji">'+c.e+'</span>'+
+      '<span class="v-word">'+esc(c.w)+'</span>'+
+      '<span class="v-hint">🔊 '+esc(t("vocabTap"))+'</span>'+
+    '</button>'+
+    '<div class="row" style="gap:8px;margin-top:14px">'+
+      '<button class="btn grow" data-act="vocab-prev">◀</button>'+
+      '<button class="btn primary grow" data-act="vocab-next">▶</button>'+
+    '</div>'+
+  '</div>';
+}
+function vocabSay(){
+  const deck=vocabDeck();
+  const c=deck[vocabIdx];
+  if(!c) return;
+  Speech.say(c.w);
+  SFX.chime(2);
+}
+function vocabStep(d){
+  const deck=vocabDeck();
+  vocabIdx=(vocabIdx+d+deck.length)%deck.length;
+  render();
+  setTimeout(vocabSay, 220);
+}
+
+/* ---------- early math lab ---------- */
+let mathQ=null;
+function newMathQ(){
+  const hard=S.settings.difficulty==="hard";
+  const a=1+rnd(hard?9:5), b=1+rnd(hard?9:5);
+  const add=Math.random()>0.35;
+  mathQ = add ? {a:a,b:b,op:"+",ans:a+b} : {a:a+b,b:b,op:"-",ans:a};
+  return mathQ;
+}
+function viewMath(){
+  if(!mathQ) newMathQ();
+  const q=mathQ;
+  let dots="";
+  const total = q.op==="+" ? q.a+q.b : q.a;
+  for(let i=0;i<Math.min(total,14);i++) dots+='<i class="mdot"></i>';
+  const choices=shuffle([q.ans, q.ans+1, Math.max(1,q.ans-1)]);
+  return '<div class="view">'+
+    '<div class="mod-head"><button class="back" data-act="back" aria-label="'+esc(t("back"))+'">↩</button>'+
+      '<div class="grow"><div class="t">'+esc(t("mathTitle"))+'</div><div class="s">'+esc(t("mathSub"))+'</div></div></div>'+
+    '<div class="card center">'+
+      '<div class="math-row" style="font-size:30px;color:var(--ink)">'+q.a+' '+q.op+' '+q.b+' = ?</div>'+
+      '<div class="math-dots">'+dots+'</div>'+
+    '</div>'+
+    '<div class="ans-grid" style="margin-top:12px">'+
+      choices.map(function(n){ return '<button class="ans-btn" data-act="math-answer" data-val="'+n+'">'+n+'</button>'; }).join("")+
+    '</div>'+
+  '</div>';
+}
+function mathAnswer(v){
+  const q=mathQ;
+  if(!q) return;
+  if(parseInt(v,10)===q.ans){
+    awardStar(1);
+    Speech.say(S.lang==="ar"?numWordAr(q.ans):String(q.ans));
+    SFX.success();
+    buddySay(encPick(), "happy");
+    newMathQ();
+    render();
+  } else {
+    SFX.error(); noteMistake();
+    buddySay(t("tryAgain2"), "oops");
+  }
+}
+EXTRA_VIEWS.vocab=viewVocab;
+EXTRA_VIEWS.math=viewMath;
+ACTIONS["nav-vocab"]=function(){ vocabIdx=0; go("vocab"); setTimeout(vocabSay, 500); };
+ACTIONS["nav-math"]=function(){ newMathQ(); go("math"); };
+ACTIONS["vocab-say"]=function(){ vocabSay(); };
+ACTIONS["vocab-next"]=function(){ vocabStep(1); };
+ACTIONS["vocab-prev"]=function(){ vocabStep(-1); };
+ACTIONS["math-answer"]=function(el,val){ mathAnswer(val); };
 
 /* ============================================================
    12. BOOT
@@ -5599,4 +5716,18 @@ setInterval(function(){
     }
   }
 }, 30000);
+
+/* ---------- offline cache + Android back button ---------- */
+try{
+  if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="127.0.0.1" || location.hostname==="localhost")){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+}catch(e){}
+try{
+  history.pushState({mosha:1}, "");
+  window.addEventListener("popstate", function(){
+    if(view.name!=="home"){ back(); }
+    history.pushState({mosha:1}, "");
+  });
+}catch(e){}
 </script></body></html>
