@@ -1,0 +1,934 @@
+{
+ "version": 1,
+ "note": "Drop a recorded file with the same name into audio/ and set recorded=true (or rebuild) to use it. TTS is the fallback only.",
+ "lines": [
+  {
+   "id": "ar-01-correct",
+   "lang": "ar",
+   "key": "correct",
+   "text": "صح!",
+   "file": "audio/ar-01-correct.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-02-greatjob",
+   "lang": "ar",
+   "key": "greatJob",
+   "text": "برافو عليك!",
+   "file": "audio/ar-02-greatjob.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-03-welldone",
+   "lang": "ar",
+   "key": "wellDone",
+   "text": "عمل حلو أوي!",
+   "file": "audio/ar-03-welldone.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-04-keepgoing",
+   "lang": "ar",
+   "key": "keepGoing",
+   "text": "يلا كمّل!",
+   "file": "audio/ar-04-keepgoing.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-05-almost",
+   "lang": "ar",
+   "key": "almost",
+   "text": "قربت أوي! جرّب تاني",
+   "file": "audio/ar-05-almost.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-06-tryagain",
+   "lang": "ar",
+   "key": "tryAgain",
+   "text": "جرّب تاني",
+   "file": "audio/ar-06-tryagain.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-07-tryagain2",
+   "lang": "ar",
+   "key": "tryAgain2",
+   "text": "محاولة حلوة! جرّب تاني",
+   "file": "audio/ar-07-tryagain2.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-08-enc1",
+   "lang": "ar",
+   "key": "enc1",
+   "text": "إيه الشطارة دي!",
+   "file": "audio/ar-08-enc1.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-09-enc2",
+   "lang": "ar",
+   "key": "enc2",
+   "text": "شكلك بتحبها أوي!",
+   "file": "audio/ar-09-enc2.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-10-enc3",
+   "lang": "ar",
+   "key": "enc3",
+   "text": "فكرت بسرعة!",
+   "file": "audio/ar-10-enc3.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-11-enc4",
+   "lang": "ar",
+   "key": "enc4",
+   "text": "بتبقى شاطر أكتر كل مرة!",
+   "file": "audio/ar-11-enc4.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-12-enc5",
+   "lang": "ar",
+   "key": "enc5",
+   "text": "برافو يا نجم!",
+   "file": "audio/ar-12-enc5.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-13-enc6",
+   "lang": "ar",
+   "key": "enc6",
+   "text": "مخك بينوّر!",
+   "file": "audio/ar-13-enc6.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-14-enc7",
+   "lang": "ar",
+   "key": "enc7",
+   "text": "كمّل كده يا بطل!",
+   "file": "audio/ar-14-enc7.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-15-enc8",
+   "lang": "ar",
+   "key": "enc8",
+   "text": "عملتها بذكاء!",
+   "file": "audio/ar-15-enc8.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-16-leveldone",
+   "lang": "ar",
+   "key": "levelDone",
+   "text": "المرحلة خلصت!",
+   "file": "audio/ar-16-leveldone.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-17-unlocknext",
+   "lang": "ar",
+   "key": "unlockNext",
+   "text": "مرحلة جديدة اتفتحت!",
+   "file": "audio/ar-17-unlocknext.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-18-perfectrun",
+   "lang": "ar",
+   "key": "perfectRun",
+   "text": "من غير ولا غلطة!",
+   "file": "audio/ar-18-perfectrun.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-19-bonusstar",
+   "lang": "ar",
+   "key": "bonusStar",
+   "text": "نجمة زيادة عشان بتلعب!",
+   "file": "audio/ar-19-bonusstar.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-20-repeatwin",
+   "lang": "ar",
+   "key": "repeatWin",
+   "text": "قلدتها صح!",
+   "file": "audio/ar-20-repeatwin.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-21-repeatmiss",
+   "lang": "ar",
+   "key": "repeatMiss",
+   "text": "قربت! جرّب تاني",
+   "file": "audio/ar-21-repeatmiss.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-22-repeatlisten",
+   "lang": "ar",
+   "key": "repeatListen",
+   "text": "اسمع كويس…",
+   "file": "audio/ar-22-repeatlisten.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-23-repeatnow",
+   "lang": "ar",
+   "key": "repeatNow",
+   "text": "دورك!",
+   "file": "audio/ar-23-repeatnow.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-24-gifttitle",
+   "lang": "ar",
+   "key": "giftTitle",
+   "text": "هدية اليوم",
+   "file": "audio/ar-24-gifttitle.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-25-badgessub",
+   "lang": "ar",
+   "key": "badgesSub",
+   "text": "اجمعهم كلهم",
+   "file": "audio/ar-25-badgessub.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-26-herohi",
+   "lang": "ar",
+   "key": "heroHi",
+   "text": "إزيك يا صاحبي!",
+   "file": "audio/ar-26-herohi.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-27-herosub",
+   "lang": "ar",
+   "key": "heroSub",
+   "text": "اختار عالم ويلا نلعب مع بعض.",
+   "file": "audio/ar-27-herosub.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-28-levelhint",
+   "lang": "ar",
+   "key": "levelHint",
+   "text": "خلّص المرحلة تفتح اللي بعدها، وتقدر تعيد أي مرحلة في أي وقت.",
+   "file": "audio/ar-28-levelhint.mp3",
+   "recorded": false
+  },
+  {
+   "id": "ar-29-musichint",
+   "lang": "ar",
+   "key": "musicHint",
+   "text": "دوس على أي زرار تسمع نغمة. خلي طفلك يقلد اللحن!",
+   "file": "audio/ar-29-musichint.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-01-correct",
+   "lang": "en",
+   "key": "correct",
+   "text": "Correct!",
+   "file": "audio/en-01-correct.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-02-greatjob",
+   "lang": "en",
+   "key": "greatJob",
+   "text": "Great job!",
+   "file": "audio/en-02-greatjob.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-03-welldone",
+   "lang": "en",
+   "key": "wellDone",
+   "text": "Well done!",
+   "file": "audio/en-03-welldone.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-04-keepgoing",
+   "lang": "en",
+   "key": "keepGoing",
+   "text": "Keep going!",
+   "file": "audio/en-04-keepgoing.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-05-almost",
+   "lang": "en",
+   "key": "almost",
+   "text": "Almost! Try once more",
+   "file": "audio/en-05-almost.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-06-tryagain",
+   "lang": "en",
+   "key": "tryAgain",
+   "text": "Try again",
+   "file": "audio/en-06-tryagain.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-07-tryagain2",
+   "lang": "en",
+   "key": "tryAgain2",
+   "text": "Good try! One more",
+   "file": "audio/en-07-tryagain2.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-08-enc1",
+   "lang": "en",
+   "key": "enc1",
+   "text": "Wow, you're on fire!",
+   "file": "audio/en-08-enc1.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-09-enc2",
+   "lang": "en",
+   "key": "enc2",
+   "text": "Look at you go!",
+   "file": "audio/en-09-enc2.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-10-enc3",
+   "lang": "en",
+   "key": "enc3",
+   "text": "That was quick thinking!",
+   "file": "audio/en-10-enc3.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-11-enc4",
+   "lang": "en",
+   "key": "enc4",
+   "text": "You're getting so good at this!",
+   "file": "audio/en-11-enc4.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-12-enc5",
+   "lang": "en",
+   "key": "enc5",
+   "text": "Nice one, superstar!",
+   "file": "audio/en-12-enc5.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-13-enc6",
+   "lang": "en",
+   "key": "enc6",
+   "text": "Your brain is sparkling!",
+   "file": "audio/en-13-enc6.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-14-enc7",
+   "lang": "en",
+   "key": "enc7",
+   "text": "Keep it up, champ!",
+   "file": "audio/en-14-enc7.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-15-enc8",
+   "lang": "en",
+   "key": "enc8",
+   "text": "That was brilliant!",
+   "file": "audio/en-15-enc8.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-16-leveldone",
+   "lang": "en",
+   "key": "levelDone",
+   "text": "Level complete!",
+   "file": "audio/en-16-leveldone.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-17-unlocknext",
+   "lang": "en",
+   "key": "unlockNext",
+   "text": "A new stage is open!",
+   "file": "audio/en-17-unlocknext.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-18-perfectrun",
+   "lang": "en",
+   "key": "perfectRun",
+   "text": "Perfect, no mistakes!",
+   "file": "audio/en-18-perfectrun.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-19-bonusstar",
+   "lang": "en",
+   "key": "bonusStar",
+   "text": "Bonus star for playing!",
+   "file": "audio/en-19-bonusstar.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-20-repeatwin",
+   "lang": "en",
+   "key": "repeatWin",
+   "text": "You copied it!",
+   "file": "audio/en-20-repeatwin.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-21-repeatmiss",
+   "lang": "en",
+   "key": "repeatMiss",
+   "text": "Almost! Let's try again",
+   "file": "audio/en-21-repeatmiss.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-22-repeatlisten",
+   "lang": "en",
+   "key": "repeatListen",
+   "text": "Listen…",
+   "file": "audio/en-22-repeatlisten.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-23-repeatnow",
+   "lang": "en",
+   "key": "repeatNow",
+   "text": "Your turn!",
+   "file": "audio/en-23-repeatnow.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-24-gifttitle",
+   "lang": "en",
+   "key": "giftTitle",
+   "text": "Daily gift",
+   "file": "audio/en-24-gifttitle.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-25-badgessub",
+   "lang": "en",
+   "key": "badgesSub",
+   "text": "Collect them all",
+   "file": "audio/en-25-badgessub.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-26-herohi",
+   "lang": "en",
+   "key": "heroHi",
+   "text": "Hi, friend!",
+   "file": "audio/en-26-herohi.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-27-herosub",
+   "lang": "en",
+   "key": "heroSub",
+   "text": "Pick a world and let's play together.",
+   "file": "audio/en-27-herosub.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-28-levelhint",
+   "lang": "en",
+   "key": "levelHint",
+   "text": "Finish a level to unlock the next one. You can replay any level any time.",
+   "file": "audio/en-28-levelhint.mp3",
+   "recorded": false
+  },
+  {
+   "id": "en-29-musichint",
+   "lang": "en",
+   "key": "musicHint",
+   "text": "Tap any bar to hear a note. Ask your child to copy the tune!",
+   "file": "audio/en-29-musichint.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-01-correct",
+   "lang": "es",
+   "key": "correct",
+   "text": "¡Correcto!",
+   "file": "audio/es-01-correct.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-02-greatjob",
+   "lang": "es",
+   "key": "greatJob",
+   "text": "¡Muy bien!",
+   "file": "audio/es-02-greatjob.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-03-welldone",
+   "lang": "es",
+   "key": "wellDone",
+   "text": "¡Bien hecho!",
+   "file": "audio/es-03-welldone.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-04-keepgoing",
+   "lang": "es",
+   "key": "keepGoing",
+   "text": "¡Sigue así!",
+   "file": "audio/es-04-keepgoing.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-05-almost",
+   "lang": "es",
+   "key": "almost",
+   "text": "¡Casi! Prueba otra vez",
+   "file": "audio/es-05-almost.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-06-tryagain",
+   "lang": "es",
+   "key": "tryAgain",
+   "text": "Inténtalo otra vez",
+   "file": "audio/es-06-tryagain.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-07-tryagain2",
+   "lang": "es",
+   "key": "tryAgain2",
+   "text": "¡Buen intento! Otra vez",
+   "file": "audio/es-07-tryagain2.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-08-enc1",
+   "lang": "es",
+   "key": "enc1",
+   "text": "¡Estás que ardes!",
+   "file": "audio/es-08-enc1.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-09-enc2",
+   "lang": "es",
+   "key": "enc2",
+   "text": "¡Mira cómo avanzas!",
+   "file": "audio/es-09-enc2.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-10-enc3",
+   "lang": "es",
+   "key": "enc3",
+   "text": "¡Qué rápido pensaste!",
+   "file": "audio/es-10-enc3.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-11-enc4",
+   "lang": "es",
+   "key": "enc4",
+   "text": "¡Cada vez lo haces mejor!",
+   "file": "audio/es-11-enc4.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-12-enc5",
+   "lang": "es",
+   "key": "enc5",
+   "text": "¡Bravo, campeón!",
+   "file": "audio/es-12-enc5.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-13-enc6",
+   "lang": "es",
+   "key": "enc6",
+   "text": "¡Tu cerebro brilla!",
+   "file": "audio/es-13-enc6.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-14-enc7",
+   "lang": "es",
+   "key": "enc7",
+   "text": "¡Sigue así!",
+   "file": "audio/es-14-enc7.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-15-enc8",
+   "lang": "es",
+   "key": "enc8",
+   "text": "¡Eso fue genial!",
+   "file": "audio/es-15-enc8.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-16-leveldone",
+   "lang": "es",
+   "key": "levelDone",
+   "text": "¡Nivel completado!",
+   "file": "audio/es-16-leveldone.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-17-unlocknext",
+   "lang": "es",
+   "key": "unlockNext",
+   "text": "¡Se abrió una etapa nueva!",
+   "file": "audio/es-17-unlocknext.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-18-perfectrun",
+   "lang": "es",
+   "key": "perfectRun",
+   "text": "¡Perfecto, sin errores!",
+   "file": "audio/es-18-perfectrun.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-19-bonusstar",
+   "lang": "es",
+   "key": "bonusStar",
+   "text": "¡Estrella extra por jugar!",
+   "file": "audio/es-19-bonusstar.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-20-repeatwin",
+   "lang": "es",
+   "key": "repeatWin",
+   "text": "¡Lo copiaste!",
+   "file": "audio/es-20-repeatwin.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-21-repeatmiss",
+   "lang": "es",
+   "key": "repeatMiss",
+   "text": "¡Casi! Otra vez",
+   "file": "audio/es-21-repeatmiss.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-22-repeatlisten",
+   "lang": "es",
+   "key": "repeatListen",
+   "text": "Escucha…",
+   "file": "audio/es-22-repeatlisten.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-23-repeatnow",
+   "lang": "es",
+   "key": "repeatNow",
+   "text": "¡Tu turno!",
+   "file": "audio/es-23-repeatnow.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-24-gifttitle",
+   "lang": "es",
+   "key": "giftTitle",
+   "text": "Regalo diario",
+   "file": "audio/es-24-gifttitle.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-25-badgessub",
+   "lang": "es",
+   "key": "badgesSub",
+   "text": "Consíguelas todas",
+   "file": "audio/es-25-badgessub.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-26-herohi",
+   "lang": "es",
+   "key": "heroHi",
+   "text": "¡Hola, amigo!",
+   "file": "audio/es-26-herohi.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-27-herosub",
+   "lang": "es",
+   "key": "heroSub",
+   "text": "Elige un mundo y juguemos juntos.",
+   "file": "audio/es-27-herosub.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-28-levelhint",
+   "lang": "es",
+   "key": "levelHint",
+   "text": "Completa un nivel para abrir el siguiente. Puedes repetir cualquiera cuando quieras.",
+   "file": "audio/es-28-levelhint.mp3",
+   "recorded": false
+  },
+  {
+   "id": "es-29-musichint",
+   "lang": "es",
+   "key": "musicHint",
+   "text": "Toca cualquier barra para oír una nota. ¡Pídele a tu hijo que la copie!",
+   "file": "audio/es-29-musichint.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-01-correct",
+   "lang": "fr",
+   "key": "correct",
+   "text": "Correct !",
+   "file": "audio/fr-01-correct.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-02-greatjob",
+   "lang": "fr",
+   "key": "greatJob",
+   "text": "Bravo !",
+   "file": "audio/fr-02-greatjob.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-03-welldone",
+   "lang": "fr",
+   "key": "wellDone",
+   "text": "Bien joué !",
+   "file": "audio/fr-03-welldone.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-04-keepgoing",
+   "lang": "fr",
+   "key": "keepGoing",
+   "text": "Continue !",
+   "file": "audio/fr-04-keepgoing.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-05-almost",
+   "lang": "fr",
+   "key": "almost",
+   "text": "Presque ! Essaie encore",
+   "file": "audio/fr-05-almost.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-06-tryagain",
+   "lang": "fr",
+   "key": "tryAgain",
+   "text": "Essaie encore",
+   "file": "audio/fr-06-tryagain.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-07-tryagain2",
+   "lang": "fr",
+   "key": "tryAgain2",
+   "text": "Bel essai ! Encore une fois",
+   "file": "audio/fr-07-tryagain2.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-08-enc1",
+   "lang": "fr",
+   "key": "enc1",
+   "text": "Tu es en feu !",
+   "file": "audio/fr-08-enc1.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-09-enc2",
+   "lang": "fr",
+   "key": "enc2",
+   "text": "Regarde-toi avancer !",
+   "file": "audio/fr-09-enc2.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-10-enc3",
+   "lang": "fr",
+   "key": "enc3",
+   "text": "Quelle rapidité !",
+   "file": "audio/fr-10-enc3.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-11-enc4",
+   "lang": "fr",
+   "key": "enc4",
+   "text": "Tu t'améliores à chaque fois !",
+   "file": "audio/fr-11-enc4.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-12-enc5",
+   "lang": "fr",
+   "key": "enc5",
+   "text": "Bravo, champion !",
+   "file": "audio/fr-12-enc5.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-13-enc6",
+   "lang": "fr",
+   "key": "enc6",
+   "text": "Ton cerveau brille !",
+   "file": "audio/fr-13-enc6.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-14-enc7",
+   "lang": "fr",
+   "key": "enc7",
+   "text": "Continue comme ça !",
+   "file": "audio/fr-14-enc7.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-15-enc8",
+   "lang": "fr",
+   "key": "enc8",
+   "text": "C'était génial !",
+   "file": "audio/fr-15-enc8.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-16-leveldone",
+   "lang": "fr",
+   "key": "levelDone",
+   "text": "Niveau terminé !",
+   "file": "audio/fr-16-leveldone.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-17-unlocknext",
+   "lang": "fr",
+   "key": "unlockNext",
+   "text": "Une nouvelle étape est ouverte !",
+   "file": "audio/fr-17-unlocknext.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-18-perfectrun",
+   "lang": "fr",
+   "key": "perfectRun",
+   "text": "Parfait, sans faute !",
+   "file": "audio/fr-18-perfectrun.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-19-bonusstar",
+   "lang": "fr",
+   "key": "bonusStar",
+   "text": "Étoile bonus pour avoir joué !",
+   "file": "audio/fr-19-bonusstar.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-20-repeatwin",
+   "lang": "fr",
+   "key": "repeatWin",
+   "text": "Tu l'as copiée !",
+   "file": "audio/fr-20-repeatwin.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-21-repeatmiss",
+   "lang": "fr",
+   "key": "repeatMiss",
+   "text": "Presque ! On réessaie",
+   "file": "audio/fr-21-repeatmiss.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-22-repeatlisten",
+   "lang": "fr",
+   "key": "repeatListen",
+   "text": "Écoute…",
+   "file": "audio/fr-22-repeatlisten.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-23-repeatnow",
+   "lang": "fr",
+   "key": "repeatNow",
+   "text": "À toi !",
+   "file": "audio/fr-23-repeatnow.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-24-gifttitle",
+   "lang": "fr",
+   "key": "giftTitle",
+   "text": "Cadeau du jour",
+   "file": "audio/fr-24-gifttitle.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-25-badgessub",
+   "lang": "fr",
+   "key": "badgesSub",
+   "text": "Collectionne-les tous",
+   "file": "audio/fr-25-badgessub.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-26-herohi",
+   "lang": "fr",
+   "key": "heroHi",
+   "text": "Salut, mon ami !",
+   "file": "audio/fr-26-herohi.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-27-herosub",
+   "lang": "fr",
+   "key": "heroSub",
+   "text": "Choisis un monde et jouons ensemble.",
+   "file": "audio/fr-27-herosub.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-28-levelhint",
+   "lang": "fr",
+   "key": "levelHint",
+   "text": "Termine un niveau pour ouvrir le suivant. Tu peux refaire un niveau quand tu veux.",
+   "file": "audio/fr-28-levelhint.mp3",
+   "recorded": false
+  },
+  {
+   "id": "fr-29-musichint",
+   "lang": "fr",
+   "key": "musicHint",
+   "text": "Tape une barre pour entendre une note. Demande à ton enfant de la copier !",
+   "file": "audio/fr-29-musichint.mp3",
+   "recorded": false
+  }
+ ]
+}
